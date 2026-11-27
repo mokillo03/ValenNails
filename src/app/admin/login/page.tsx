@@ -45,32 +45,32 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-stone-100 flex flex-col justify-center items-center p-4">
-      <div className="w-full max-w-md bg-white rounded-3xl shadow-xl border border-rose-100 p-8 sm:p-10">
+    <div className="min-h-screen bg-gradient-to-br from-[#FFF0F6] via-[#FFF7FA] to-[#FCE7F3] flex flex-col justify-center items-center p-4">
+      <div className="w-full max-w-md bg-white rounded-[2rem] shadow-xl shadow-pink-200/70 border-2 border-pink-100 p-8 sm:p-10">
         
         {/* Header con Logo */}
         <div className="text-center mb-8">
-          <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-rose-500 to-amber-300 text-white flex items-center justify-center mx-auto mb-3 shadow-md shadow-rose-200">
-            <SparklesIcon className="w-6 h-6 text-white" />
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-pink-400 via-pink-300 to-rose-300 text-white flex items-center justify-center mx-auto mb-3 shadow-md shadow-pink-200 border-2 border-white">
+            <SparklesIcon className="w-7 h-7 text-white" />
           </div>
-          <h1 className="font-serif text-2xl font-extrabold text-stone-900">
+          <h1 className="font-serif text-2xl font-extrabold text-pink-950">
             {STUDIO_CONFIG.name} Admin
           </h1>
-          <p className="text-xs text-stone-500 mt-1">
+          <p className="text-xs font-medium text-pink-500 mt-1">
             Ingreso exclusivo para gestión del salón
           </p>
         </div>
 
         {errorMsg && (
           <div className="mb-6 p-3.5 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl flex items-center gap-2">
-            <AlertCircleIcon className="w-4 h-4 shrink-0 text-rose-600" />
+            <AlertCircleIcon className="w-4 h-4 shrink-0 text-rose-500" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-pink-900 mb-1.5">
               Correo Electrónico
             </label>
             <div className="relative">
@@ -80,14 +80,14 @@ export default function AdminLoginPage() {
                 placeholder="admin@valennails.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-rose-400 text-sm"
+                className="w-full pl-10 pr-4 py-3 rounded-xl border border-pink-200 bg-pink-50/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-300 text-sm text-pink-950 placeholder:text-pink-300"
               />
-              <MailIcon className="w-4 h-4 text-stone-400 absolute left-3.5 top-3.5" />
+              <MailIcon className="w-4 h-4 text-pink-400 absolute left-3.5 top-3.5" />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-pink-900 mb-1.5">
               Contraseña
             </label>
             <div className="relative">
@@ -97,16 +97,16 @@ export default function AdminLoginPage() {
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-rose-400 text-sm"
+                className="w-full pl-10 pr-4 py-3 rounded-xl border border-pink-200 bg-pink-50/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-300 text-sm text-pink-950 placeholder:text-pink-300"
               />
-              <LockIcon className="w-4 h-4 text-stone-400 absolute left-3.5 top-3.5" />
+              <LockIcon className="w-4 h-4 text-pink-400 absolute left-3.5 top-3.5" />
             </div>
           </div>
 
           <button
             type="submit"
             disabled={cargando}
-            className="w-full py-3.5 rounded-xl bg-stone-900 hover:bg-rose-600 disabled:opacity-50 text-white font-bold text-sm shadow-md transition-all mt-4 flex items-center justify-center gap-2"
+            className="w-full py-3.5 rounded-full bg-gradient-to-r from-pink-400 via-pink-500 to-rose-400 hover:from-pink-500 hover:to-rose-500 disabled:opacity-50 text-white font-bold text-sm shadow-md shadow-pink-200 transition-all mt-4 flex items-center justify-center gap-2"
           >
             {cargando ? (
               <>
@@ -119,10 +119,10 @@ export default function AdminLoginPage() {
           </button>
         </form>
 
-        <div className="mt-8 text-center pt-6 border-t border-stone-100">
+        <div className="mt-8 text-center pt-6 border-t border-pink-100">
           <Link
             href="/"
-            className="text-xs text-stone-400 hover:text-stone-700 transition-colors"
+            className="text-xs font-bold text-pink-500 hover:text-pink-700 transition-colors"
           >
             ← Volver a la página principal
           </Link>

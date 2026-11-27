@@ -19,13 +19,12 @@ const MESES = [
 ];
 
 export default function TabCaja() {
-  const [mesSeleccionado, setMesSeleccionado] = useState<number>(10); // 0 - 11
+  const [mesSeleccionado, setMesSeleccionado] = useState<number>(10);
   const [anioSeleccionado, setAnioSeleccionado] = useState<number>(2026);
 
   const [movimientos, setMovimientos] = useState<MovimientoCaja[]>([]);
   const [cargando, setCargando] = useState(true);
 
-  // Modal Nuevo Movimiento Manual
   const [modalNuevoMov, setModalNuevoMov] = useState(false);
   const [nuevoMov, setNuevoMov] = useState({
     tipo: 'egreso' as TipoMovimiento,
@@ -44,17 +43,38 @@ export default function TabCaja() {
   }, []);
 
   useEffect(() => {
+    const cargarMovimientos = async () => {
+      setCargando(true);
+      try {
+        const mesFormatted = String(mesSeleccionado + 1).padStart(2, '0');
+        const startOfMonth = `${anioSeleccionado}-${mesFormatted}-01T00:00:00-03:00`;
+        const lastDay = new Date(anioSeleccionado, mesSeleccionado + 1, 0).getDate();
+        const endOfMonth = `${anioSeleccionado}-${mesFormatted}-${String(lastDay).padStart(2, '0')}T23:59:59-03:00`;
+
+        const { data, error } = await supabase
+          .from('movimientos_caja')
+          .select('*')
+          .gte('fecha', startOfMonth)
+          .lte('fecha', endOfMonth)
+          .order('fecha', { ascending: false });
+
+        if (error) throw error;
+        setMovimientos(data || []);
+      } catch (err: any) {
+        console.error('Error al cargar movimientos de caja:', err);
+      } finally {
+        setCargando(false);
+      }
+    };
+
     cargarMovimientos();
   }, [mesSeleccionado, anioSeleccionado]);
 
-  const cargarMovimientos = async () => {
+  const refrescarMovimientos = async () => {
     setCargando(true);
     try {
-      // Calcular rango ISO del mes en UTC-3
       const mesFormatted = String(mesSeleccionado + 1).padStart(2, '0');
       const startOfMonth = `${anioSeleccionado}-${mesFormatted}-01T00:00:00-03:00`;
-      
-      // Ultimo día del mes
       const lastDay = new Date(anioSeleccionado, mesSeleccionado + 1, 0).getDate();
       const endOfMonth = `${anioSeleccionado}-${mesFormatted}-${String(lastDay).padStart(2, '0')}T23:59:59-03:00`;
 
@@ -126,7 +146,6 @@ export default function TabCaja() {
     }
   };
 
-  // Cálculos de Caja
   const totalIngresos = movimientos
     .filter((m) => m.tipo === 'ingreso')
     .reduce((acc, m) => acc + Number(m.monto), 0);
@@ -137,7 +156,6 @@ export default function TabCaja() {
 
   const balanceNeto = totalIngresos - totalEgresos;
 
-  // Desglose por método de pago (solo ingresos netos o totales)
   const totalEfectivo = movimientos
     .filter((m) => m.metodo_pago === 'efectivo' && m.tipo === 'ingreso')
     .reduce((acc, m) => acc + Number(m.monto), 0);
@@ -156,20 +174,19 @@ export default function TabCaja() {
       {/* Encabezado y Selectores de Período */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="font-serif text-2xl font-bold text-stone-900">
+          <h2 className="font-serif text-2xl font-extrabold text-pink-950">
             Caja y Finanzas Mensuales
           </h2>
-          <p className="text-xs text-stone-500">
+          <p className="text-xs text-pink-700/80 font-medium">
             Control de ingresos por servicios, gastos del salón y balance neto
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          {/* Selector de Mes */}
+        <div className="flex flex-wrap items-center gap-2.5">
           <select
             value={mesSeleccionado}
             onChange={(e) => setMesSeleccionado(Number(e.target.value))}
-            className="text-xs font-bold px-3 py-2 rounded-xl border border-stone-200 bg-white text-stone-800 shadow-xs focus:ring-1 focus:ring-rose-400"
+            className="text-xs font-bold px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-pink-950 shadow-2xs focus:ring-2 focus:ring-pink-300"
           >
             {MESES.map((nombreMes, idx) => (
               <option key={nombreMes} value={idx}>
@@ -178,11 +195,10 @@ export default function TabCaja() {
             ))}
           </select>
 
-          {/* Selector de Año */}
           <select
             value={anioSeleccionado}
             onChange={(e) => setAnioSeleccionado(Number(e.target.value))}
-            className="text-xs font-bold px-3 py-2 rounded-xl border border-stone-200 bg-white text-stone-800 shadow-xs focus:ring-1 focus:ring-rose-400"
+            className="text-xs font-bold px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-pink-950 shadow-2xs focus:ring-2 focus:ring-pink-300"
           >
             {[2024, 2025, 2026, 2027, 2028].map((y) => (
               <option key={y} value={y}>
@@ -192,9 +208,9 @@ export default function TabCaja() {
           </select>
 
           <button
-            onClick={cargarMovimientos}
+            onClick={refrescarMovimientos}
             disabled={cargando}
-            className="p-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-600 shadow-xs"
+            className="p-2 rounded-xl border border-pink-200 bg-white hover:bg-pink-50 text-pink-600 shadow-2xs"
             title="Refrescar"
           >
             <RefreshCwIcon className={`w-4 h-4 ${cargando ? 'animate-spin' : ''}`} />
@@ -202,7 +218,7 @@ export default function TabCaja() {
 
           <button
             onClick={() => setModalNuevoMov(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-900 hover:bg-rose-600 text-white font-bold text-xs shadow-xs transition-all"
+            className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-bold text-xs shadow-sm shadow-pink-200 transition-all"
           >
             <PlusIcon className="w-4 h-4" />
             Registrar Movimiento
@@ -213,83 +229,83 @@ export default function TabCaja() {
       {/* KPI Cards de Finanzas */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {/* Total Ingresos */}
-        <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs flex items-center justify-between">
+        <div className="p-5 rounded-2xl bg-white border border-pink-200 shadow-xs flex items-center justify-between">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 block">
               Total Ingresos
             </span>
-            <span className="font-serif text-2xl font-extrabold text-stone-900 mt-1 block">
+            <span className="font-serif text-2xl font-extrabold text-pink-950 mt-1 block">
               {formatCurrency(totalIngresos)}
             </span>
-            <span className="text-[10px] text-stone-400 block mt-0.5">
+            <span className="text-[10px] text-pink-500 font-medium block mt-0.5">
               Turnos completados e ingresos extra
             </span>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100">
             <ArrowUpRightIcon className="w-6 h-6" />
           </div>
         </div>
 
         {/* Total Egresos */}
-        <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs flex items-center justify-between">
+        <div className="p-5 rounded-2xl bg-white border border-pink-200 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-rose-700 block">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-rose-600 block">
               Total Egresos
             </span>
-            <span className="font-serif text-2xl font-extrabold text-stone-900 mt-1 block">
+            <span className="font-serif text-2xl font-extrabold text-pink-950 mt-1 block">
               {formatCurrency(totalEgresos)}
             </span>
-            <span className="text-[10px] text-stone-400 block mt-0.5">
+            <span className="text-[10px] text-pink-500 font-medium block mt-0.5">
               Gastos de insumos, alquiler y servicios
             </span>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center border border-rose-100">
             <ArrowDownLeftIcon className="w-6 h-6" />
           </div>
         </div>
 
-        {/* Balance Neto */}
-        <div className="p-5 rounded-2xl bg-stone-900 text-white shadow-md flex items-center justify-between">
+        {/* Balance Neto en Rosa Pastel */}
+        <div className="p-5 rounded-2xl bg-gradient-to-br from-pink-400 via-pink-500 to-rose-400 text-white shadow-md shadow-pink-200 flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-rose-300 block">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-pink-100 block">
               Balance Neto ({MESES[mesSeleccionado]})
             </span>
-            <span className={`font-serif text-2xl font-extrabold mt-1 block ${balanceNeto >= 0 ? 'text-white' : 'text-rose-400'}`}>
+            <span className="font-serif text-2xl font-extrabold mt-1 block text-white">
               {formatCurrency(balanceNeto)}
             </span>
-            <span className="text-[10px] text-stone-400 block mt-0.5">
+            <span className="text-[10px] text-pink-100 font-medium block mt-0.5">
               Ganancia líquida del período
             </span>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-stone-800 text-rose-400 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-xs text-white flex items-center justify-center">
             <DollarSignIcon className="w-6 h-6" />
           </div>
         </div>
       </div>
 
       {/* Desglose por Método de Pago */}
-      <div className="bg-white rounded-2xl p-5 border border-stone-200 shadow-xs">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">
+      <div className="bg-white rounded-2xl p-5 border border-pink-200 shadow-xs">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-pink-600 mb-3">
           Ingresos por Método de Pago ({MESES[mesSeleccionado]} {anioSeleccionado})
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-          <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200/80">
-            <span className="text-stone-500 block">Efectivo:</span>
-            <span className="font-serif text-lg font-bold text-stone-900 mt-0.5 block">
+          <div className="p-3.5 rounded-xl bg-pink-50/50 border border-pink-100">
+            <span className="text-pink-600 font-medium block">Efectivo:</span>
+            <span className="font-serif text-lg font-extrabold text-pink-950 mt-0.5 block">
               {formatCurrency(totalEfectivo)}
             </span>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200/80">
-            <span className="text-stone-500 block">Transferencia / Mercado Pago:</span>
-            <span className="font-serif text-lg font-bold text-stone-900 mt-0.5 block">
+          <div className="p-3.5 rounded-xl bg-pink-50/50 border border-pink-100">
+            <span className="text-pink-600 font-medium block">Transferencia / Mercado Pago:</span>
+            <span className="font-serif text-lg font-extrabold text-pink-950 mt-0.5 block">
               {formatCurrency(totalTransferencia)}
             </span>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200/80">
-            <span className="text-stone-500 block">Tarjeta de Débito / Crédito:</span>
-            <span className="font-serif text-lg font-bold text-stone-900 mt-0.5 block">
+          <div className="p-3.5 rounded-xl bg-pink-50/50 border border-pink-100">
+            <span className="text-pink-600 font-medium block">Tarjeta de Débito / Crédito:</span>
+            <span className="font-serif text-lg font-extrabold text-pink-950 mt-0.5 block">
               {formatCurrency(totalTarjeta)}
             </span>
           </div>
@@ -297,27 +313,27 @@ export default function TabCaja() {
       </div>
 
       {/* Tabla Cronológica de Movimientos */}
-      <div className="bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden">
-        <div className="p-4 border-b border-stone-100 flex items-center justify-between">
-          <h3 className="font-serif font-bold text-stone-900 text-sm">
+      <div className="bg-white rounded-2xl border border-pink-200 shadow-xs overflow-hidden">
+        <div className="p-4 border-b border-pink-100 flex items-center justify-between bg-pink-50/30">
+          <h3 className="font-serif font-bold text-pink-950 text-sm">
             Movimientos de {MESES[mesSeleccionado]} {anioSeleccionado} ({movimientos.length})
           </h3>
         </div>
 
         {cargando ? (
-          <div className="p-12 text-center text-xs text-stone-500 flex items-center justify-center gap-2">
-            <div className="w-4 h-4 border-2 border-rose-500 border-t-transparent rounded-full animate-spin" />
+          <div className="p-12 text-center text-xs text-pink-600 font-bold flex items-center justify-center gap-2">
+            <div className="w-4 h-4 border-2 border-pink-400 border-t-transparent rounded-full animate-spin" />
             Cargando registros de caja...
           </div>
         ) : movimientos.length === 0 ? (
-          <div className="p-12 text-center text-stone-400 text-xs">
+          <div className="p-12 text-center text-pink-400 font-medium text-xs">
             No hay movimientos registrados en este mes.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-stone-50 text-stone-500 uppercase tracking-wider text-[10px] border-b border-stone-200">
+                <tr className="bg-pink-50/80 text-pink-700 uppercase tracking-wider text-[10px] border-b border-pink-200">
                   <th className="py-3 px-4">Fecha</th>
                   <th className="py-3 px-4">Tipo</th>
                   <th className="py-3 px-4">Concepto</th>
@@ -327,13 +343,13 @@ export default function TabCaja() {
                   <th className="py-3 px-4 text-right">Acción</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100">
+              <tbody className="divide-y divide-pink-100">
                 {movimientos.map((mov) => {
                   const esIngreso = mov.tipo === 'ingreso';
 
                   return (
-                    <tr key={mov.id} className="hover:bg-rose-50/20">
-                      <td className="py-3 px-4 text-stone-600 font-medium">
+                    <tr key={mov.id} className="hover:bg-pink-50/40">
+                      <td className="py-3 px-4 text-pink-800 font-semibold">
                         {formatShortDate(mov.fecha)}
                       </td>
 
@@ -349,17 +365,17 @@ export default function TabCaja() {
                         </span>
                       </td>
 
-                      <td className="py-3 px-4 font-semibold text-stone-800">
+                      <td className="py-3 px-4 font-bold text-pink-950">
                         {mov.concepto}
                       </td>
 
-                      <td className="py-3 px-4 uppercase text-[11px] font-medium text-stone-500">
+                      <td className="py-3 px-4 uppercase text-[11px] font-semibold text-pink-600">
                         {mov.metodo_pago}
                       </td>
 
-                      <td className="py-3 px-4 text-stone-400 text-[11px]">
+                      <td className="py-3 px-4 text-pink-500 text-[11px]">
                         {mov.turno_id ? (
-                          <span className="text-blue-600 font-medium">Turno #{mov.turno_id}</span>
+                          <span className="text-pink-700 font-bold">Turno #{mov.turno_id}</span>
                         ) : (
                           <span>Manual</span>
                         )}
@@ -376,7 +392,7 @@ export default function TabCaja() {
                       <td className="py-3 px-4 text-right">
                         <button
                           onClick={() => handleEliminarMovimiento(mov.id)}
-                          className="p-1 rounded-lg hover:bg-rose-50 text-stone-400 hover:text-rose-600 transition-colors"
+                          className="p-1 rounded-lg hover:bg-rose-100 text-pink-400 hover:text-rose-600 transition-colors"
                           title="Eliminar movimiento"
                         >
                           <TrashIcon className="w-3.5 h-3.5" />
@@ -393,29 +409,29 @@ export default function TabCaja() {
 
       {/* MODAL REGISTRAR MOVIMIENTO MANUAL */}
       {modalNuevoMov && (
-        <div className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-pink-950/40 backdrop-blur-xs flex items-center justify-center p-4">
           <form
             onSubmit={handleCrearMovimiento}
-            className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-200"
+            className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-pink-100"
           >
-            <h3 className="font-serif text-lg font-bold text-stone-900 mb-1">
+            <h3 className="font-serif text-lg font-extrabold text-pink-950 mb-1">
               Registrar Movimiento en Caja
             </h3>
-            <p className="text-xs text-stone-500 mb-4">
+            <p className="text-xs text-pink-600 mb-4">
               Ingresa los detalles del gasto o ingreso manual del salón.
             </p>
 
             <div className="space-y-3.5 text-xs">
               <div>
-                <label className="block font-bold text-stone-700 mb-1">Tipo de Movimiento</label>
+                <label className="block font-bold text-pink-900 mb-1">Tipo de Movimiento</label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setNuevoMov({ ...nuevoMov, tipo: 'egreso' })}
                     className={`py-2 rounded-xl font-bold border transition-all ${
                       nuevoMov.tipo === 'egreso'
-                        ? 'bg-rose-500 text-white border-rose-500'
-                        : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-50'
+                        ? 'bg-rose-400 text-white border-rose-400'
+                        : 'bg-white text-pink-700 border-pink-200 hover:bg-pink-50'
                     }`}
                   >
                     Egreso (Gasto)
@@ -425,8 +441,8 @@ export default function TabCaja() {
                     onClick={() => setNuevoMov({ ...nuevoMov, tipo: 'ingreso' })}
                     className={`py-2 rounded-xl font-bold border transition-all ${
                       nuevoMov.tipo === 'ingreso'
-                        ? 'bg-emerald-600 text-white border-emerald-600'
-                        : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-50'
+                        ? 'bg-emerald-500 text-white border-emerald-500'
+                        : 'bg-white text-pink-700 border-pink-200 hover:bg-pink-50'
                     }`}
                   >
                     Ingreso (Extra)
@@ -435,7 +451,7 @@ export default function TabCaja() {
               </div>
 
               <div>
-                <label className="block font-bold text-stone-700 mb-1">
+                <label className="block font-bold text-pink-900 mb-1">
                   Concepto / Detalle *
                 </label>
                 <input
@@ -444,25 +460,25 @@ export default function TabCaja() {
                   placeholder="Ej. Compra de esmaltes semipermanentes OPI"
                   value={nuevoMov.concepto}
                   onChange={(e) => setNuevoMov({ ...nuevoMov, concepto: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300"
+                  className="w-full px-3 py-2 rounded-xl border border-pink-200 bg-pink-50/30 text-pink-950"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-stone-700 mb-1">Monto ($ ARS) *</label>
+                  <label className="block font-bold text-pink-900 mb-1">Monto ($ ARS) *</label>
                   <input
                     type="number"
                     min="1"
                     required
                     value={nuevoMov.monto || ''}
                     onChange={(e) => setNuevoMov({ ...nuevoMov, monto: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-pink-200 bg-pink-50/30 font-bold text-pink-950"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-stone-700 mb-1">Método de Pago</label>
+                  <label className="block font-bold text-pink-900 mb-1">Método de Pago</label>
                   <select
                     value={nuevoMov.metodo_pago}
                     onChange={(e) =>
@@ -471,7 +487,7 @@ export default function TabCaja() {
                         metodo_pago: e.target.value as 'efectivo' | 'transferencia' | 'tarjeta',
                       })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 font-medium"
+                    className="w-full px-3 py-2 rounded-xl border border-pink-200 bg-pink-50/30 font-semibold text-pink-950"
                   >
                     <option value="efectivo">Efectivo</option>
                     <option value="transferencia">Transferencia / MP</option>
@@ -481,13 +497,13 @@ export default function TabCaja() {
               </div>
 
               <div>
-                <label className="block font-bold text-stone-700 mb-1">Fecha</label>
+                <label className="block font-bold text-pink-900 mb-1">Fecha</label>
                 <input
                   type="date"
                   required
                   value={nuevoMov.fecha}
                   onChange={(e) => setNuevoMov({ ...nuevoMov, fecha: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300 font-medium"
+                  className="w-full px-3 py-2 rounded-xl border border-pink-200 bg-pink-50/30 font-semibold text-pink-950"
                 />
               </div>
             </div>
@@ -496,14 +512,14 @@ export default function TabCaja() {
               <button
                 type="button"
                 onClick={() => setModalNuevoMov(false)}
-                className="px-4 py-2 rounded-xl border border-stone-200 text-stone-600 font-medium text-xs hover:bg-stone-50"
+                className="px-4 py-2 rounded-full border border-pink-200 text-pink-700 font-bold text-xs hover:bg-pink-50"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={guardandoMov}
-                className="px-5 py-2 rounded-xl bg-stone-900 hover:bg-rose-600 text-white font-bold text-xs shadow-sm"
+                className="px-5 py-2 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-bold text-xs shadow-sm"
               >
                 {guardandoMov ? 'Guardando...' : 'Guardar Movimiento'}
               </button>

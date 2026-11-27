@@ -20,7 +20,6 @@ export default function LandingClient({ serviciosIniciales, profesionalesInicial
   const [servicioSeleccionado, setServicioSeleccionado] = useState<Servicio | null>(null);
 
   useEffect(() => {
-    // Carga de datos frescos en cliente
     const fetchFreshData = async () => {
       try {
         const [resServicios, resProfesionales] = await Promise.all([
@@ -47,7 +46,7 @@ export default function LandingClient({ serviciosIniciales, profesionalesInicial
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F5]">
+    <div className="min-h-screen flex flex-col bg-[#FFF7FA] text-[#4A2535]">
       <Navbar />
       <main className="flex-1">
         <Hero />

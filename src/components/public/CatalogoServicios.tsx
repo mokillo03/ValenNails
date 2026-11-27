@@ -31,7 +31,6 @@ function getImageForServicio(servicio: Servicio): string {
 }
 
 export default function CatalogoServicios({ servicios, onSeleccionarServicio }: Props) {
-  // Extraer categorías únicas
   const categorias = ['Todos', ...Array.from(new Set(servicios.map((s) => s.categoria).filter(Boolean)))];
   const [categoriaActiva, setCategoriaActiva] = useState('Todos');
 
@@ -52,34 +51,34 @@ export default function CatalogoServicios({ servicios, onSeleccionarServicio }: 
   };
 
   return (
-    <section id="servicios" className="py-16 sm:py-24 bg-white/70 border-y border-rose-100/60 relative">
+    <section id="servicios" className="py-16 sm:py-24 bg-[#FFF0F6]/60 border-y border-pink-200/60 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Encabezado de Sección */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-600 text-xs font-semibold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-pink-100 border border-pink-200 text-pink-600 text-xs font-bold uppercase tracking-wider mb-3">
             <SparklesIcon className="w-3.5 h-3.5" />
-            Nuestra Carta
+            Nuestra Carta Pastel
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
+          <h2 className="font-serif text-3xl sm:text-4xl font-extrabold text-pink-950 tracking-tight">
             Servicios Exclusivos
           </h2>
-          <p className="mt-3 text-stone-600 text-sm sm:text-base leading-relaxed">
+          <p className="mt-3 text-pink-900/70 text-sm sm:text-base leading-relaxed">
             Técnicas avanzadas, materiales de primera calidad y dedicación en cada detalle para realzar la belleza natural de tus manos.
           </p>
         </div>
 
         {/* Filtros por Categoría */}
         {categorias.length > 2 && (
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 mb-12">
             {categorias.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setCategoriaActiva(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+                className={`px-5 py-2 rounded-full text-xs font-bold transition-all ${
                   categoriaActiva === cat
-                    ? 'bg-rose-500 text-white shadow-sm shadow-rose-200'
-                    : 'bg-stone-100 text-stone-600 hover:bg-stone-200/70'
+                    ? 'bg-gradient-to-r from-pink-400 to-rose-400 text-white shadow-md shadow-pink-200 border border-pink-300'
+                    : 'bg-white text-pink-800 border border-pink-200/80 hover:bg-pink-100/60'
                 }`}
               >
                 {cat}
@@ -90,9 +89,9 @@ export default function CatalogoServicios({ servicios, onSeleccionarServicio }: 
 
         {/* Grid de Tarjetas de Servicios */}
         {serviciosFiltrados.length === 0 ? (
-          <div className="text-center py-12 bg-[#FAF7F5] rounded-3xl border border-dashed border-rose-200 max-w-md mx-auto">
-            <SparklesIcon className="w-8 h-8 text-rose-300 mx-auto mb-2" />
-            <p className="text-stone-600 font-medium text-sm">
+          <div className="text-center py-12 bg-white/80 rounded-3xl border-2 border-dashed border-pink-200 max-w-md mx-auto">
+            <SparklesIcon className="w-8 h-8 text-pink-300 mx-auto mb-2" />
+            <p className="text-pink-800 font-medium text-sm">
               No hay servicios disponibles en esta categoría por el momento.
             </p>
           </div>
@@ -104,50 +103,50 @@ export default function CatalogoServicios({ servicios, onSeleccionarServicio }: 
               return (
                 <div
                   key={servicio.id}
-                  className="group flex flex-col bg-white rounded-3xl overflow-hidden border border-rose-100/80 shadow-sm hover:shadow-xl hover:shadow-rose-100/50 transition-all duration-300 hover:-translate-y-1"
+                  className="group flex flex-col bg-white rounded-3xl overflow-hidden border border-pink-200/80 shadow-md shadow-pink-100/50 hover:shadow-xl hover:shadow-pink-200/60 transition-all duration-300 hover:-translate-y-1"
                 >
                   {/* Foto con badge de categoría */}
-                  <div className="relative aspect-[16/10] overflow-hidden bg-stone-100">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-pink-50">
                     <img
                       src={imgUrl}
                       alt={servicio.nombre}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute top-3 left-3">
-                      <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-stone-800 text-[11px] font-semibold tracking-wide uppercase shadow-sm">
+                      <span className="px-3.5 py-1 rounded-full bg-white/95 backdrop-blur-md text-pink-700 border border-pink-100 text-[11px] font-bold tracking-wide uppercase shadow-xs">
                         {servicio.categoria || 'Manicuría'}
                       </span>
                     </div>
                   </div>
 
                   {/* Contenido */}
-                  <div className="flex-1 p-6 flex flex-col justify-between">
+                  <div className="flex-1 p-6 flex flex-col justify-between bg-gradient-to-b from-white to-[#FFFBFD]">
                     <div>
                       <div className="flex items-start justify-between gap-2 mb-2">
-                        <h3 className="font-serif text-lg font-bold text-stone-900 group-hover:text-rose-600 transition-colors">
+                        <h3 className="font-serif text-lg font-bold text-pink-950 group-hover:text-pink-600 transition-colors">
                           {servicio.nombre}
                         </h3>
                       </div>
 
-                      <p className="text-stone-500 text-xs sm:text-sm line-clamp-3 leading-relaxed mb-4">
+                      <p className="text-pink-900/70 text-xs sm:text-sm line-clamp-3 leading-relaxed mb-5">
                         {servicio.descripcion || 'Servicio profesional realizado con instrumental esterilizado e insumos de primer nivel.'}
                       </p>
                     </div>
 
-                    <div className="pt-4 border-t border-rose-50 flex items-center justify-between">
+                    <div className="pt-4 border-t border-pink-100 flex items-center justify-between">
                       <div>
-                        <div className="flex items-center gap-1.5 text-stone-400 text-xs mb-1">
-                          <ClockIcon className="w-3.5 h-3.5 text-rose-400" />
+                        <div className="flex items-center gap-1.5 text-pink-500 font-medium text-xs mb-1">
+                          <ClockIcon className="w-3.5 h-3.5 text-pink-400" />
                           <span>{servicio.duracion || 60} min aprox.</span>
                         </div>
-                        <span className="font-serif text-xl font-extrabold text-stone-900">
+                        <span className="font-serif text-xl font-extrabold text-pink-900">
                           {formatCurrency(servicio.precio)}
                         </span>
                       </div>
 
                       <button
                         onClick={() => handleReservarClick(servicio)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-500 text-rose-700 hover:text-white text-xs font-semibold transition-all shadow-sm"
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-2xl bg-pink-100/90 hover:bg-gradient-to-r hover:from-pink-400 hover:to-rose-400 text-pink-700 hover:text-white text-xs font-bold transition-all shadow-xs hover:shadow-pink-200 border border-pink-200/80"
                       >
                         <CalendarIcon className="w-3.5 h-3.5" />
                         Reservar
