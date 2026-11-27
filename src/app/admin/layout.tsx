@@ -4,7 +4,7 @@ import React from 'react';
 import { AuthProvider, useAuth } from '@/context/auth-context';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { SparklesIcon, LogOutIcon } from '@/components/icons';
+import { LogOutIcon } from '@/components/icons';
 import { STUDIO_CONFIG } from '@/lib/constants';
 
 function AdminAuthGuard({ children }: { children: React.ReactNode }) {
@@ -18,9 +18,9 @@ function AdminAuthGuard({ children }: { children: React.ReactNode }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FFF5F9] flex flex-col items-center justify-center gap-3">
-        <div className="w-8 h-8 border-3 border-pink-400 border-t-transparent rounded-full animate-spin" />
-        <p className="text-xs text-pink-600 font-bold">Verificando credenciales...</p>
+      <div className="min-h-screen bg-slate-100 flex flex-col items-center justify-center gap-2.5">
+        <div className="w-6 h-6 border-2 border-slate-800 border-t-transparent rounded-full animate-spin" />
+        <p className="text-xs text-slate-600 font-medium">Cargando sesión...</p>
       </div>
     );
   }
@@ -31,53 +31,53 @@ function AdminAuthGuard({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFF5F9] flex flex-col text-pink-950">
+    <div className="min-h-screen bg-slate-100 flex flex-col text-slate-900">
       {/* Header Admin */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-pink-200/80 shadow-xs shadow-pink-100/50">
+      <header className="sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             
             {/* Logo Admin */}
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-pink-400 to-rose-300 flex items-center justify-center text-white shadow-xs">
-                <SparklesIcon className="w-4 h-4" />
+              <div className="w-8 h-8 rounded-md bg-slate-800 border border-slate-700 flex items-center justify-center text-white font-bold text-xs">
+                VN
               </div>
               <div>
-                <span className="font-serif font-extrabold text-pink-950 text-lg leading-tight block">
+                <span className="font-bold text-white text-base leading-none block">
                   {STUDIO_CONFIG.name}
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-pink-500 block -mt-0.5">
-                  Panel de Administración
+                <span className="text-[11px] text-slate-400 font-medium block mt-0.5">
+                  Sistema de Administración
                 </span>
               </div>
             </div>
 
             {/* Usuario & Acciones */}
-            <div className="flex items-center gap-3 sm:gap-4">
+            <div className="flex items-center gap-3">
               <Link
                 href="/"
                 target="_blank"
-                className="hidden sm:inline-flex text-xs font-bold text-pink-700 hover:text-pink-900 px-3.5 py-1.5 rounded-full border border-pink-200 bg-pink-50/70 hover:bg-pink-100 transition-colors"
+                className="hidden sm:inline-flex text-xs font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-md border border-slate-700 bg-slate-800 hover:bg-slate-700 transition-colors"
               >
-                Ver Web ↗
+                Portal Público ↗
               </Link>
 
-              <div className="hidden sm:block text-right">
-                <p className="text-xs font-bold text-pink-950 leading-tight">
+              <div className="hidden sm:block text-right px-2">
+                <p className="text-xs font-semibold text-white leading-tight">
                   {user.email}
                 </p>
-                <p className="text-[10px] text-emerald-600 font-semibold">
-                  Sesión Activa
+                <p className="text-[10px] text-emerald-400 font-medium">
+                  Administrador
                 </p>
               </div>
 
               <button
                 onClick={() => signOut()}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-pink-100/80 hover:bg-rose-500 hover:text-white text-pink-800 text-xs font-bold transition-all border border-pink-200"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-800 hover:bg-red-600 text-slate-200 hover:text-white text-xs font-semibold transition-colors border border-slate-700"
                 title="Cerrar Sesión"
               >
                 <LogOutIcon className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Salir</span>
+                <span className="hidden sm:inline">Cerrar Sesión</span>
               </button>
             </div>
 

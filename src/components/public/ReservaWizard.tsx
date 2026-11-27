@@ -198,7 +198,7 @@ export default function ReservaWizard({
     if (!turnoCreado) return '#';
     const servName = servicioActual?.nombre || 'Servicio';
     const clientName = `${cliente.nombre} ${cliente.apellido}`;
-    const mensaje = `¡Hola ${STUDIO_CONFIG.name}! Acabo de solicitar un turno en la web:
+    const mensaje = `¡Hola ${STUDIO_CONFIG.name}! Acabo de solicitar un turno en el sistema:
 • Turno ID: #${turnoCreado.id}
 • Servicio: ${servName}
 • Fecha: ${formatLongDate(turnoCreado.fecha_hora)}
@@ -206,278 +206,264 @@ export default function ReservaWizard({
 • A nombre de: ${clientName} (DNI: ${cliente.dni})
 • Teléfono: ${cliente.telefono}
 
-Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_CONFIG.payment.senaSugerida)}. ¡Muchas gracias!`;
+Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_CONFIG.payment.senaSugerida)}.`;
 
     return `https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(mensaje)}`;
   };
 
   return (
-    <section id="reservar" className="py-16 sm:py-24 bg-gradient-to-b from-[#FFF7FA] via-[#FFF0F6] to-[#FFF7FA] relative">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Encabezado */}
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-pink-100 border border-pink-200 text-pink-600 text-xs font-bold tracking-wide uppercase mb-2">
-            <CalendarIcon className="w-3.5 h-3.5 text-pink-500" />
-            Agenda Online
-          </div>
-          <h2 className="font-serif text-3xl sm:text-4xl font-extrabold text-pink-950">
-            Reserva tu Turno en Minutos
+    <section id="reservar" className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+      {/* Cabecera del Módulo de Reservas */}
+      <div className="p-5 sm:p-6 border-b border-slate-200 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <CalendarIcon className="w-5 h-5 text-slate-700" />
+            Solicitud y Reserva de Turnos
           </h2>
-          <p className="mt-2 text-pink-900/70 text-sm max-w-md mx-auto">
-            Elige el servicio, la profesional de tu preferencia y el horario que mejor se adapte a tu día.
+          <p className="text-xs text-slate-500 mt-0.5">
+            Completa los 4 pasos para registrar un turno en la agenda del estudio
           </p>
         </div>
 
-        {/* Indicador de Pasos (Steps Bar en Rosa Pastel) */}
+        {/* Barra de pasos sobria */}
         {paso < 5 && (
-          <div className="mb-10">
-            <div className="flex items-center justify-between max-w-2xl mx-auto relative">
-              <div className="absolute top-1/2 left-0 right-0 -translate-y-1/2 h-1 bg-pink-200/70 rounded-full -z-0" />
-              {[
-                { num: 1, label: 'Servicio' },
-                { num: 2, label: 'Profesional' },
-                { num: 3, label: 'Fecha y Hora' },
-                { num: 4, label: 'Tus Datos' },
-              ].map((step) => {
-                const isCompleted = paso > step.num;
-                const isCurrent = paso === step.num;
+          <div className="flex items-center gap-2 text-xs">
+            {[
+              { num: 1, label: '1. Servicio' },
+              { num: 2, label: '2. Profesional' },
+              { num: 3, label: '3. Fecha y Hora' },
+              { num: 4, label: '4. Cliente' },
+            ].map((step) => {
+              const isCompleted = paso > step.num;
+              const isCurrent = paso === step.num;
 
-                return (
-                  <div key={step.num} className="flex flex-col items-center relative z-10">
+              return (
+                <div
+                  key={step.num}
+                  className={`px-3 py-1.5 rounded-md font-semibold border transition-colors ${
+                    isCurrent
+                      ? 'bg-slate-900 text-white border-slate-900'
+                      : isCompleted
+                      ? 'bg-slate-100 text-slate-700 border-slate-300'
+                      : 'bg-white text-slate-400 border-slate-200'
+                  }`}
+                >
+                  {step.label}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* Cuerpo del Wizard */}
+      <div>
+        {/* PASO 1: SELECCIÓN DE SERVICIO */}
+        {paso === 1 && (
+          <div className="p-5 sm:p-6">
+            <div className="mb-4">
+              <h3 className="text-sm font-bold text-slate-900">
+                Paso 1: Selecciona el servicio a realizar
+              </h3>
+              <p className="text-xs text-slate-500">
+                Haz clic sobre un servicio de la lista para continuar.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {servicios
+                .filter((s) => s.activo)
+                .map((servicio) => {
+                  const isSelected = servicioId === servicio.id;
+                  return (
                     <div
-                      className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
-                        isCompleted
-                          ? 'bg-pink-400 text-white shadow-sm shadow-pink-200 border-2 border-white'
-                          : isCurrent
-                          ? 'bg-gradient-to-tr from-pink-500 to-rose-400 text-white ring-4 ring-pink-200/90 shadow-md'
-                          : 'bg-white text-pink-300 border-2 border-pink-200'
+                      key={servicio.id}
+                      onClick={() => setServicioId(servicio.id)}
+                      className={`cursor-pointer rounded-lg p-4 border transition-all flex flex-col justify-between ${
+                        isSelected
+                          ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900'
+                          : 'border-slate-200 hover:border-slate-400 bg-white'
                       }`}
                     >
-                      {isCompleted ? <CheckIcon className="w-4 h-4" /> : step.num}
+                      <div>
+                        <div className="flex items-start justify-between gap-2 mb-1">
+                          <span className="font-bold text-slate-900 text-sm">
+                            {servicio.nombre}
+                          </span>
+                          <span className="font-bold text-slate-900 text-sm shrink-0">
+                            {formatCurrency(servicio.precio)}
+                          </span>
+                        </div>
+                        <p className="text-slate-500 text-xs line-clamp-2 mb-3">
+                          {servicio.descripcion}
+                        </p>
+                      </div>
+
+                      <div className="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
+                        <span className="flex items-center gap-1">
+                          <ClockIcon className="w-3.5 h-3.5 text-slate-400" />
+                          {servicio.duracion || 60} min
+                        </span>
+                        <span
+                          className={`text-xs font-semibold ${
+                            isSelected ? 'text-slate-900' : 'text-slate-400'
+                          }`}
+                        >
+                          {isSelected ? 'Seleccionado' : 'Elegir'}
+                        </span>
+                      </div>
                     </div>
-                    <span
-                      className={`text-[11px] font-semibold mt-1.5 ${
-                        isCurrent ? 'text-pink-900 font-extrabold' : 'text-pink-400'
-                      }`}
-                    >
-                      {step.label}
-                    </span>
-                  </div>
-                );
-              })}
+                  );
+                })}
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+              <button
+                type="button"
+                disabled={!servicioId}
+                onClick={handleNextStep}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors"
+              >
+                Siguiente: Profesional
+                <ChevronRightIcon className="w-4 h-4" />
+              </button>
             </div>
           </div>
         )}
 
-        {/* Contenedor Principal del Wizard */}
-        <div className="bg-white rounded-[2rem] shadow-xl shadow-pink-200/50 border-2 border-pink-100 overflow-hidden">
-          
-          {/* PASO 1: SELECCIÓN DE SERVICIO */}
-          {paso === 1 && (
-            <div className="p-6 sm:p-10">
-              <h3 className="font-serif text-xl font-bold text-pink-950 mb-1.5">
-                1. Selecciona el servicio que deseas
+        {/* PASO 2: SELECCIÓN DE PROFESIONAL */}
+        {paso === 2 && (
+          <div className="p-5 sm:p-6">
+            <div className="mb-4">
+              <h3 className="text-sm font-bold text-slate-900">
+                Paso 2: Selecciona profesional
               </h3>
-              <p className="text-pink-800/70 text-xs sm:text-sm mb-6">
-                Elige el tratamiento o diseño que vas a realizarte hoy.
+              <p className="text-xs text-slate-500">
+                Servicio elegido: <strong className="text-slate-800">{servicioActual?.nombre}</strong> ({formatCurrency(servicioActual?.precio)})
               </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[460px] overflow-y-auto pr-1">
-                {servicios
-                  .filter((s) => s.activo)
-                  .map((servicio) => {
-                    const isSelected = servicioId === servicio.id;
-                    return (
-                      <div
-                        key={servicio.id}
-                        onClick={() => setServicioId(servicio.id)}
-                        className={`cursor-pointer rounded-2xl p-4 border-2 transition-all flex flex-col justify-between ${
-                          isSelected
-                            ? 'border-pink-400 bg-pink-50/80 shadow-md shadow-pink-100 ring-2 ring-pink-200'
-                            : 'border-pink-100 hover:border-pink-300 bg-[#FFFBFD] hover:bg-pink-50/40'
-                        }`}
-                      >
-                        <div>
-                          <div className="flex items-start justify-between gap-2 mb-1">
-                            <span className="font-serif font-bold text-pink-950 text-sm sm:text-base">
-                              {servicio.nombre}
-                            </span>
-                            <span className="font-serif font-extrabold text-sm text-pink-600">
-                              {formatCurrency(servicio.precio)}
-                            </span>
-                          </div>
-                          <p className="text-pink-900/65 text-xs line-clamp-2 mb-3">
-                            {servicio.descripcion}
-                          </p>
-                        </div>
-
-                        <div className="flex items-center justify-between text-xs text-pink-400 pt-2 border-t border-pink-100">
-                          <span className="flex items-center gap-1 font-medium text-pink-500">
-                            <ClockIcon className="w-3.5 h-3.5 text-pink-400" />
-                            {servicio.duracion || 60} min
-                          </span>
-                          <span
-                            className={`text-xs font-bold ${
-                              isSelected ? 'text-pink-600' : 'text-pink-400'
-                            }`}
-                          >
-                            {isSelected ? '✓ Seleccionado' : 'Elegir'}
-                          </span>
-                        </div>
-                      </div>
-                    );
-                  })}
-              </div>
-
-              <div className="mt-8 flex justify-end">
-                <button
-                  type="button"
-                  disabled={!servicioId}
-                  onClick={handleNextStep}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-bold shadow-md shadow-pink-200 transition-all"
-                >
-                  Continuar
-                  <ChevronRightIcon className="w-4 h-4" />
-                </button>
-              </div>
             </div>
-          )}
 
-          {/* PASO 2: SELECCIÓN DE PROFESIONAL */}
-          {paso === 2 && (
-            <div className="p-6 sm:p-10">
-              <h3 className="font-serif text-xl font-bold text-pink-950 mb-1.5">
-                2. Elige a tu profesional
-              </h3>
-              <p className="text-pink-800/70 text-xs sm:text-sm mb-6">
-                Todas nuestras manicuristas están certificadas y especializadas en técnicas de vanguardia.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {profesionales
-                  .filter((p) => p.activo)
-                  .map((prof) => {
-                    const isSelected = profesionalId === prof.id;
-                    return (
-                      <div
-                        key={prof.id}
-                        onClick={() => setProfesionalId(prof.id)}
-                        className={`cursor-pointer rounded-2xl p-5 border-2 transition-all flex items-center gap-4 ${
-                          isSelected
-                            ? 'border-pink-400 bg-pink-50/80 shadow-md shadow-pink-100 ring-2 ring-pink-200'
-                            : 'border-pink-100 hover:border-pink-300 bg-[#FFFBFD] hover:bg-pink-50/40'
-                        }`}
-                      >
-                        <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-200 to-rose-200 flex items-center justify-center text-pink-800 font-extrabold text-base shrink-0 border border-white shadow-xs">
-                          {prof.nombre.charAt(0)}
-                          {prof.apellido.charAt(0)}
-                        </div>
-                        <div className="flex-1">
-                          <p className="font-serif font-bold text-pink-950 text-sm sm:text-base">
-                            {prof.nombre} {prof.apellido}
-                          </p>
-                          <p className="text-xs text-pink-500 font-semibold mt-0.5">
-                            {prof.especialidad || 'Manicuría Integral'}
-                          </p>
-                        </div>
-                        <div className="text-sm font-extrabold text-pink-500">
-                          {isSelected ? '✓' : ''}
-                        </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {profesionales
+                .filter((p) => p.activo)
+                .map((prof) => {
+                  const isSelected = profesionalId === prof.id;
+                  return (
+                    <div
+                      key={prof.id}
+                      onClick={() => setProfesionalId(prof.id)}
+                      className={`cursor-pointer rounded-lg p-4 border transition-all flex items-center gap-3.5 ${
+                        isSelected
+                          ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900'
+                          : 'border-slate-200 hover:border-slate-400 bg-white'
+                      }`}
+                    >
+                      <div className="w-10 h-10 rounded-md bg-slate-200 flex items-center justify-center text-slate-700 font-bold text-sm shrink-0">
+                        {prof.nombre.charAt(0)}
+                        {prof.apellido.charAt(0)}
                       </div>
-                    );
-                  })}
-              </div>
-
-              <div className="mt-8 flex items-center justify-between">
-                <button
-                  type="button"
-                  onClick={handlePrevStep}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-pink-200 text-pink-700 hover:bg-pink-50 text-sm font-bold transition-all"
-                >
-                  <ChevronLeftIcon className="w-4 h-4" />
-                  Atrás
-                </button>
-                <button
-                  type="button"
-                  disabled={!profesionalId}
-                  onClick={handleNextStep}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-bold shadow-md shadow-pink-200 transition-all"
-                >
-                  Continuar
-                  <ChevronRightIcon className="w-4 h-4" />
-                </button>
-              </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="font-bold text-slate-900 text-sm truncate">
+                          {prof.nombre} {prof.apellido}
+                        </p>
+                        <p className="text-xs text-slate-500 truncate">
+                          {prof.especialidad || 'Manicuría Integral'}
+                        </p>
+                      </div>
+                      {isSelected && (
+                        <span className="text-xs font-bold text-slate-900">✓</span>
+                      )}
+                    </div>
+                  );
+                })}
             </div>
-          )}
 
-          {/* PASO 3: SELECCIÓN DE FECHA Y HORARIO */}
-          {paso === 3 && (
-            <div className="p-6 sm:p-10">
-              <h3 className="font-serif text-xl font-bold text-pink-950 mb-1.5">
-                3. Selecciona la fecha y el horario
+            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <button
+                type="button"
+                onClick={handlePrevStep}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition-colors"
+              >
+                <ChevronLeftIcon className="w-4 h-4" />
+                Anterior
+              </button>
+              <button
+                type="button"
+                disabled={!profesionalId}
+                onClick={handleNextStep}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors"
+              >
+                Siguiente: Fecha y Hora
+                <ChevronRightIcon className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* PASO 3: SELECCIÓN DE FECHA Y HORARIO */}
+        {paso === 3 && (
+          <div className="p-5 sm:p-6">
+            <div className="mb-4">
+              <h3 className="text-sm font-bold text-slate-900">
+                Paso 3: Selecciona fecha y horario disponible
               </h3>
-              <p className="text-pink-800/70 text-xs sm:text-sm mb-6">
-                Consultando disponibilidad en tiempo real para{' '}
-                <strong className="text-pink-900">
-                  {profesionalActual?.nombre} {profesionalActual?.apellido}
-                </strong>
-                .
+              <p className="text-xs text-slate-500">
+                Agenda de <strong className="text-slate-800">{profesionalActual?.nombre} {profesionalActual?.apellido}</strong>
               </p>
+            </div>
 
-              {/* Selector de Fecha */}
-              <div className="mb-6">
-                <label className="block text-xs font-bold uppercase tracking-wider text-pink-800 mb-2">
-                  Fecha de la Cita:
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+              {/* Fecha */}
+              <div className="md:col-span-4">
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Fecha del Turno:
                 </label>
                 <input
                   type="date"
                   min={fecha}
                   value={fecha}
                   onChange={(e) => setFecha(e.target.value)}
-                  className="w-full sm:w-72 px-4 py-3 rounded-2xl border-2 border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-300 font-semibold text-pink-950 text-sm bg-pink-50/40"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 text-sm text-slate-900 bg-white"
                 />
               </div>
 
-              {/* Grid de Horarios */}
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-pink-800 mb-2">
-                  Horarios Disponibles para el {fecha}:
+              {/* Horarios */}
+              <div className="md:col-span-8">
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Horarios para el {fecha}:
                 </label>
 
                 {cargandoHorarios ? (
-                  <div className="p-8 text-center bg-pink-50/60 rounded-2xl border border-pink-200 flex items-center justify-center gap-3">
-                    <div className="w-5 h-5 border-2 border-pink-400 border-t-transparent rounded-full animate-spin" />
-                    <span className="text-sm text-pink-800 font-semibold">
-                      Consultando agenda del salón...
+                  <div className="p-6 text-center bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-center gap-2.5">
+                    <div className="w-4 h-4 border-2 border-slate-700 border-t-transparent rounded-full animate-spin" />
+                    <span className="text-xs text-slate-600 font-medium">
+                      Consultando horarios disponibles...
                     </span>
                   </div>
                 ) : errorHorarios ? (
-                  <div className="p-4 bg-pink-50 border border-pink-200 text-pink-800 text-xs rounded-xl flex items-center gap-2">
-                    <AlertCircleIcon className="w-4 h-4 shrink-0 text-pink-500" />
+                  <div className="p-3.5 bg-amber-50 border border-amber-200 text-amber-800 text-xs rounded-lg flex items-center gap-2">
+                    <AlertCircleIcon className="w-4 h-4 shrink-0 text-amber-600" />
                     <span>{errorHorarios}</span>
                   </div>
                 ) : horariosDisponibles.length === 0 ? (
-                  <div className="p-6 text-center bg-pink-50/40 rounded-2xl border-2 border-dashed border-pink-200">
-                    <p className="text-xs text-pink-700 font-medium">
-                      No hay horarios configurados para esta fecha. Intenta con otro día.
+                  <div className="p-6 text-center bg-slate-50 rounded-lg border border-dashed border-slate-300">
+                    <p className="text-xs text-slate-500">
+                      No hay horarios fijos activos configurados para esta fecha.
                     </p>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
+                  <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
                     {horariosDisponibles.map((item) => {
                       const isSelected = hora === item.hora;
                       if (!item.disponible) {
                         return (
                           <div
                             key={item.id}
-                            className="p-2.5 rounded-xl border border-pink-100 bg-pink-50/50 text-pink-300 text-center text-xs font-semibold cursor-not-allowed flex flex-col items-center justify-center"
+                            className="p-2.5 rounded-lg border border-slate-200 bg-slate-100 text-slate-400 text-center text-xs font-medium cursor-not-allowed"
                             title="Horario ocupado"
                           >
-                            <span className="line-through">{item.hora} hs</span>
-                            <span className="text-[10px] uppercase font-normal text-pink-300 mt-0.5">
-                              Ocupado
-                            </span>
+                            <span className="line-through block">{item.hora} hs</span>
+                            <span className="text-[10px] uppercase block">Ocupado</span>
                           </div>
                         );
                       }
@@ -487,10 +473,10 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
                           key={item.id}
                           type="button"
                           onClick={() => setHora(item.hora)}
-                          className={`p-3 rounded-xl border-2 text-xs font-bold transition-all text-center ${
+                          className={`p-2.5 rounded-lg border text-xs font-semibold transition-all text-center ${
                             isSelected
-                              ? 'bg-gradient-to-r from-pink-400 to-rose-400 text-white border-pink-400 shadow-md shadow-pink-200 ring-2 ring-pink-200'
-                              : 'bg-white border-pink-200/80 text-pink-900 hover:border-pink-400 hover:bg-pink-50'
+                              ? 'bg-slate-900 text-white border-slate-900'
+                              : 'bg-white border-slate-300 text-slate-800 hover:border-slate-500 hover:bg-slate-50'
                           }`}
                         >
                           {item.hora} hs
@@ -500,319 +486,288 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
                   </div>
                 )}
               </div>
+            </div>
 
-              {/* Botones */}
-              <div className="mt-8 flex items-center justify-between">
-                <button
-                  type="button"
-                  onClick={handlePrevStep}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-pink-200 text-pink-700 hover:bg-pink-50 text-sm font-bold transition-all"
-                >
-                  <ChevronLeftIcon className="w-4 h-4" />
-                  Atrás
-                </button>
-                <button
-                  type="button"
-                  disabled={!fecha || !hora}
-                  onClick={handleNextStep}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-bold shadow-md shadow-pink-200 transition-all"
-                >
-                  Continuar
-                  <ChevronRightIcon className="w-4 h-4" />
-                </button>
+            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <button
+                type="button"
+                onClick={handlePrevStep}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition-colors"
+              >
+                <ChevronLeftIcon className="w-4 h-4" />
+                Anterior
+              </button>
+              <button
+                type="button"
+                disabled={!fecha || !hora}
+                onClick={handleNextStep}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors"
+              >
+                Siguiente: Datos del Cliente
+                <ChevronRightIcon className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* PASO 4: FORMULARIO DE DATOS DEL CLIENTE */}
+        {paso === 4 && (
+          <form onSubmit={handleSubmitReserva} className="p-5 sm:p-6">
+            <div className="mb-4">
+              <h3 className="text-sm font-bold text-slate-900">
+                Paso 4: Datos del Cliente
+              </h3>
+              <p className="text-xs text-slate-500">
+                Ingresa los datos para identificar al cliente por DNI y registrar el turno.
+              </p>
+            </div>
+
+            {/* Resumen compacto */}
+            <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 mb-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div>
+                <span className="text-slate-500 block">Servicio:</span>
+                <span className="font-bold text-slate-900">
+                  {servicioActual?.nombre} ({formatCurrency(servicioActual?.precio)})
+                </span>
+              </div>
+              <div>
+                <span className="text-slate-500 block">Profesional:</span>
+                <span className="font-bold text-slate-900">
+                  {profesionalActual?.nombre} {profesionalActual?.apellido}
+                </span>
+              </div>
+              <div>
+                <span className="text-slate-500 block">Fecha y Hora:</span>
+                <span className="font-bold text-slate-900">
+                  {fecha} — {hora} hs
+                </span>
               </div>
             </div>
-          )}
 
-          {/* PASO 4: FORMULARIO DE DATOS DEL CLIENTE */}
-          {paso === 4 && (
-            <form onSubmit={handleSubmitReserva} className="p-6 sm:p-10">
-              <h3 className="font-serif text-xl font-bold text-pink-950 mb-1.5">
-                4. Completa tus datos de contacto
-              </h3>
-              <p className="text-pink-800/70 text-xs sm:text-sm mb-6">
-                Con estos datos confirmaremos tu turno y te enviaremos recordatorios.
-              </p>
+            {errorEnvio && (
+              <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg flex items-center gap-2">
+                <AlertCircleIcon className="w-4 h-4 shrink-0 text-red-600" />
+                <span>{errorEnvio}</span>
+              </div>
+            )}
 
-              {/* Resumen de Cita Seleccionada */}
-              <div className="p-4 rounded-2xl bg-pink-50/90 border border-pink-200 mb-6 flex flex-wrap items-center justify-between gap-4 text-xs">
-                <div>
-                  <span className="text-pink-400 uppercase font-bold text-[10px] block">Servicio</span>
-                  <span className="font-serif font-bold text-pink-950 text-sm">
-                    {servicioActual?.nombre} ({formatCurrency(servicioActual?.precio)})
-                  </span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Nombre *
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Nombre"
+                  value={cliente.nombre}
+                  onChange={(e) => setCliente({ ...cliente, nombre: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Apellido *
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Apellido"
+                  value={cliente.apellido}
+                  onChange={(e) => setCliente({ ...cliente, apellido: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  DNI (Sin puntos) *
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Ej. 38123456"
+                  value={cliente.dni}
+                  onChange={(e) => setCliente({ ...cliente, dni: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Teléfono / WhatsApp *
+                </label>
+                <input
+                  type="tel"
+                  required
+                  placeholder="Ej. 3875551234"
+                  value={cliente.telefono}
+                  onChange={(e) => setCliente({ ...cliente, telefono: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Correo Electrónico (Opcional)
+                </label>
+                <input
+                  type="email"
+                  placeholder="correo@ejemplo.com"
+                  value={cliente.correo}
+                  onChange={(e) => setCliente({ ...cliente, correo: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Observaciones (Opcional)
+                </label>
+                <input
+                  type="text"
+                  placeholder="Notas adicionales"
+                  value={notas}
+                  onChange={(e) => setNotas(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 text-sm"
+                />
+              </div>
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <button
+                type="button"
+                onClick={handlePrevStep}
+                disabled={enviando}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition-colors"
+              >
+                <ChevronLeftIcon className="w-4 h-4" />
+                Anterior
+              </button>
+              <button
+                type="submit"
+                disabled={enviando}
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white text-xs font-semibold transition-colors"
+              >
+                {enviando ? 'Registrando...' : 'Confirmar Solicitud de Turno'}
+                <CheckIcon className="w-4 h-4" />
+              </button>
+            </div>
+          </form>
+        )}
+
+        {/* PASO 5: PANTALLA DE CONFIRMACIÓN DE RESERVA */}
+        {paso === 5 && turnoCreado && (
+          <div className="p-6 sm:p-8 max-w-2xl mx-auto">
+            <div className="p-4 rounded-lg bg-amber-50 border border-amber-200 mb-6 flex items-start gap-3">
+              <ClockIcon className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+              <div className="text-xs">
+                <span className="font-bold text-amber-900 block text-sm">
+                  Turno #{turnoCreado.id} Registrado — Estado: Pendiente de Confirmación
+                </span>
+                <p className="text-amber-800 mt-1">
+                  El turno se encuentra reservado temporalmente. Para confirmarlo de manera definitiva, debes transferir la seña de{' '}
+                  <strong>{formatCurrency(STUDIO_CONFIG.payment.senaSugerida)}</strong> y enviar el comprobante por WhatsApp.
+                </p>
+              </div>
+            </div>
+
+            {/* Detalle del turno y datos bancarios en 2 columnas */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-xs">
+              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
+                <h4 className="font-bold text-slate-900 uppercase text-[11px] tracking-wider border-b border-slate-200 pb-1.5">
+                  Resumen del Turno
+                </h4>
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Servicio:</span>
+                  <span className="font-semibold text-slate-900">{servicioActual?.nombre}</span>
                 </div>
-                <div>
-                  <span className="text-pink-400 uppercase font-bold text-[10px] block">Profesional</span>
-                  <span className="font-semibold text-pink-900">
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Profesional:</span>
+                  <span className="font-semibold text-slate-900">
                     {profesionalActual?.nombre} {profesionalActual?.apellido}
                   </span>
                 </div>
-                <div>
-                  <span className="text-pink-400 uppercase font-bold text-[10px] block">Cita</span>
-                  <span className="font-extrabold text-pink-600">
-                    {fecha} a las {hora} hs
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Fecha y Hora:</span>
+                  <span className="font-semibold text-slate-900">{fecha} - {hora} hs</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Cliente:</span>
+                  <span className="font-semibold text-slate-900">
+                    {cliente.nombre} {cliente.apellido} ({cliente.dni})
                   </span>
+                </div>
+                <div className="flex justify-between pt-1 border-t border-slate-200">
+                  <span className="text-slate-500">Valor del Servicio:</span>
+                  <span className="font-bold text-slate-900">{formatCurrency(servicioActual?.precio)}</span>
                 </div>
               </div>
 
-              {errorEnvio && (
-                <div className="mb-4 p-3.5 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl flex items-center gap-2">
-                  <AlertCircleIcon className="w-4 h-4 shrink-0 text-rose-500" />
-                  <span>{errorEnvio}</span>
-                </div>
-              )}
-
-              {/* Campos */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-pink-900 mb-1">
-                    Nombre <span className="text-pink-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Ej. Valentina"
-                    value={cliente.nombre}
-                    onChange={(e) => setCliente({ ...cliente, nombre: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-pink-200 bg-pink-50/20 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-300 text-sm text-pink-950 placeholder:text-pink-300"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-pink-900 mb-1">
-                    Apellido <span className="text-pink-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Ej. Gómez"
-                    value={cliente.apellido}
-                    onChange={(e) => setCliente({ ...cliente, apellido: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-pink-200 bg-pink-50/20 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-300 text-sm text-pink-950 placeholder:text-pink-300"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-pink-900 mb-1">
-                    DNI <span className="text-pink-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Ej. 38123456"
-                    value={cliente.dni}
-                    onChange={(e) => setCliente({ ...cliente, dni: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-pink-200 bg-pink-50/20 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-300 text-sm text-pink-950 placeholder:text-pink-300"
-                  />
-                  <p className="text-[11px] text-pink-400 mt-1">Sin puntos ni espacios.</p>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-pink-900 mb-1">
-                    Teléfono / WhatsApp <span className="text-pink-500">*</span>
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="Ej. 387 154 123456"
-                    value={cliente.telefono}
-                    onChange={(e) => setCliente({ ...cliente, telefono: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-pink-200 bg-pink-50/20 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-300 text-sm text-pink-950 placeholder:text-pink-300"
-                  />
-                  <p className="text-[11px] text-pink-400 mt-1">Con código de área.</p>
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-pink-900 mb-1">
-                    Correo Electrónico (Opcional)
-                  </label>
-                  <input
-                    type="email"
-                    placeholder="Ej. valentina@ejemplo.com"
-                    value={cliente.correo}
-                    onChange={(e) => setCliente({ ...cliente, correo: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-pink-200 bg-pink-50/20 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-300 text-sm text-pink-950 placeholder:text-pink-300"
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-pink-900 mb-1">
-                    Notas o Preferencias (Opcional)
-                  </label>
-                  <textarea
-                    rows={2}
-                    placeholder="Ej. Traigo diseño previo para retirar / Tengo uñas frágiles..."
-                    value={notas}
-                    onChange={(e) => setNotas(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-pink-200 bg-pink-50/20 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-300 text-sm text-pink-950 placeholder:text-pink-300"
-                  />
-                </div>
-              </div>
-
-              {/* Botones */}
-              <div className="mt-8 flex items-center justify-between">
-                <button
-                  type="button"
-                  onClick={handlePrevStep}
-                  disabled={enviando}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-pink-200 text-pink-700 hover:bg-pink-50 text-sm font-bold transition-all"
-                >
-                  <ChevronLeftIcon className="w-4 h-4" />
-                  Atrás
-                </button>
-                <button
-                  type="submit"
-                  disabled={enviando}
-                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-pink-400 via-pink-500 to-rose-400 hover:from-pink-500 hover:to-rose-500 disabled:opacity-50 text-white text-sm font-bold shadow-lg shadow-pink-200 transition-all active:scale-95"
-                >
-                  {enviando ? (
-                    <>
-                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                      Registrando Turno...
-                    </>
-                  ) : (
-                    <>
-                      Confirmar Reserva
-                      <CheckIcon className="w-4 h-4" />
-                    </>
-                  )}
-                </button>
-              </div>
-            </form>
-          )}
-
-          {/* PASO 5: PANTALLA DE CONFIRMACIÓN DE RESERVA */}
-          {paso === 5 && turnoCreado && (
-            <div className="p-6 sm:p-10 text-center bg-gradient-to-b from-white to-[#FFF7FA]">
-              
-              {/* Badge Icon */}
-              <div className="w-16 h-16 rounded-full bg-pink-100 border-2 border-pink-200 text-pink-500 mx-auto flex items-center justify-center mb-4 shadow-sm">
-                <ClockIcon className="w-8 h-8" />
-              </div>
-
-              <span className="inline-block px-4 py-1 rounded-full bg-pink-100 border border-pink-200 text-pink-700 text-xs font-bold uppercase tracking-wider mb-2">
-                Turno #{turnoCreado.id} - Pendiente de Confirmación
-              </span>
-
-              <h3 className="font-serif text-2xl sm:text-3xl font-extrabold text-pink-950 mb-2">
-                ¡Tu solicitud fue registrada con éxito!
-              </h3>
-              <p className="text-pink-900/75 text-xs sm:text-sm max-w-lg mx-auto leading-relaxed mb-6">
-                Para garantizar tu lugar en la agenda, solicitamos el pago de una seña de{' '}
-                <strong className="text-pink-600 font-extrabold">
-                  {formatCurrency(STUDIO_CONFIG.payment.senaSugerida)}
-                </strong>
-                . El turno quedará formalmente confirmado una vez recibido el comprobante.
-              </p>
-
-              {/* Resumen del Turno */}
-              <div className="bg-pink-50/70 rounded-2xl p-5 border border-pink-200 text-left max-w-lg mx-auto mb-6 space-y-2.5 text-xs sm:text-sm">
-                <div className="flex justify-between border-b border-pink-100 pb-2">
-                  <span className="text-pink-600 font-medium">Servicio:</span>
-                  <span className="font-bold text-pink-950">{servicioActual?.nombre}</span>
-                </div>
-                <div className="flex justify-between border-b border-pink-100 pb-2">
-                  <span className="text-pink-600 font-medium">Profesional:</span>
-                  <span className="font-semibold text-pink-950">
-                    {profesionalActual?.nombre} {profesionalActual?.apellido}
-                  </span>
-                </div>
-                <div className="flex justify-between border-b border-pink-100 pb-2">
-                  <span className="text-pink-600 font-medium">Fecha y Hora:</span>
-                  <span className="font-bold text-pink-950">
-                    {formatLongDate(turnoCreado.fecha_hora)} a las {hora} hs
-                  </span>
-                </div>
-                <div className="flex justify-between border-b border-pink-100 pb-2">
-                  <span className="text-pink-600 font-medium">A nombre de:</span>
-                  <span className="font-semibold text-pink-950">
-                    {cliente.nombre} {cliente.apellido} (DNI: {cliente.dni})
-                  </span>
-                </div>
-                <div className="flex justify-between pt-1">
-                  <span className="text-pink-600 font-medium">Precio Total Estimado:</span>
-                  <span className="font-extrabold text-pink-700">
-                    {formatCurrency(servicioActual?.precio)}
-                  </span>
-                </div>
-              </div>
-
-              {/* Datos Bancarios para la Seña */}
-              <div className="bg-[#FFF0F6] border-2 border-pink-200 rounded-2xl p-5 text-left max-w-lg mx-auto mb-8 shadow-sm">
-                <h4 className="font-bold text-pink-900 text-xs sm:text-sm flex items-center gap-1.5 mb-3">
-                  <AlertCircleIcon className="w-4 h-4 text-pink-500" />
-                  Datos para Transferir la Seña:
+              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2.5">
+                <h4 className="font-bold text-slate-900 uppercase text-[11px] tracking-wider border-b border-slate-200 pb-1.5">
+                  Datos Bancarios para Seña
                 </h4>
 
-                <div className="space-y-2.5 text-xs">
-                  <div className="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-pink-200">
-                    <div>
-                      <span className="text-[10px] text-pink-400 block font-bold uppercase">Alias</span>
-                      <span className="font-mono font-bold text-pink-950 text-sm">
-                        {STUDIO_CONFIG.payment.alias}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => copyToClipboard(STUDIO_CONFIG.payment.alias, 'alias')}
-                      className="px-3 py-1.5 text-xs font-bold rounded-lg bg-pink-100 hover:bg-pink-200 text-pink-700 transition-colors flex items-center gap-1"
-                    >
-                      {copiadoAlias ? <CheckIcon className="w-3.5 h-3.5 text-emerald-600" /> : <CopyIcon className="w-3.5 h-3.5" />}
-                      {copiadoAlias ? '¡Copiado!' : 'Copiar'}
-                    </button>
+                <div className="flex items-center justify-between bg-white px-3 py-2 rounded border border-slate-200">
+                  <div>
+                    <span className="text-[10px] text-slate-400 block uppercase font-semibold">Alias</span>
+                    <span className="font-mono font-bold text-slate-900">{STUDIO_CONFIG.payment.alias}</span>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => copyToClipboard(STUDIO_CONFIG.payment.alias, 'alias')}
+                    className="px-2 py-1 text-[11px] font-semibold rounded bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center gap-1"
+                  >
+                    {copiadoAlias ? <CheckIcon className="w-3 h-3 text-emerald-600" /> : <CopyIcon className="w-3 h-3" />}
+                    {copiadoAlias ? 'Copiado' : 'Copiar'}
+                  </button>
+                </div>
 
-                  <div className="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-pink-200">
-                    <div className="overflow-hidden">
-                      <span className="text-[10px] text-pink-400 block font-bold uppercase">CBU / CVU</span>
-                      <span className="font-mono text-xs text-pink-900 truncate block">
-                        {STUDIO_CONFIG.payment.cbu}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => copyToClipboard(STUDIO_CONFIG.payment.cbu, 'cbu')}
-                      className="px-3 py-1.5 text-xs font-bold rounded-lg bg-pink-100 hover:bg-pink-200 text-pink-700 transition-colors flex items-center gap-1 shrink-0 ml-2"
-                    >
-                      {copiadoCbu ? <CheckIcon className="w-3.5 h-3.5 text-emerald-600" /> : <CopyIcon className="w-3.5 h-3.5" />}
-                      {copiadoCbu ? '¡Copiado!' : 'Copiar'}
-                    </button>
+                <div className="flex items-center justify-between bg-white px-3 py-2 rounded border border-slate-200">
+                  <div className="overflow-hidden">
+                    <span className="text-[10px] text-slate-400 block uppercase font-semibold">CBU / CVU</span>
+                    <span className="font-mono text-[11px] text-slate-800 truncate block">{STUDIO_CONFIG.payment.cbu}</span>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => copyToClipboard(STUDIO_CONFIG.payment.cbu, 'cbu')}
+                    className="px-2 py-1 text-[11px] font-semibold rounded bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center gap-1 shrink-0 ml-2"
+                  >
+                    {copiadoCbu ? <CheckIcon className="w-3 h-3 text-emerald-600" /> : <CopyIcon className="w-3 h-3" />}
+                    {copiadoCbu ? 'Copiado' : 'Copiar'}
+                  </button>
+                </div>
 
-                  <div className="text-[11px] text-pink-700 pt-1 flex justify-between">
-                    <span>Banco: <strong>{STUDIO_CONFIG.payment.bank}</strong></span>
-                    <span>Titular: <strong>{STUDIO_CONFIG.payment.holder}</strong></span>
-                  </div>
+                <div className="text-[11px] text-slate-500 flex justify-between pt-0.5">
+                  <span>{STUDIO_CONFIG.payment.bank}</span>
+                  <span>Titular: {STUDIO_CONFIG.payment.holder}</span>
                 </div>
               </div>
-
-              {/* Botón WhatsApp */}
-              <div className="space-y-3 max-w-md mx-auto">
-                <a
-                  href={getWhatsAppComprobanteUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-200 active:scale-95 transition-all"
-                >
-                  <WhatsAppIcon className="w-5 h-5 text-white" />
-                  Enviar Comprobante por WhatsApp
-                </a>
-
-                <button
-                  type="button"
-                  onClick={handleReiniciar}
-                  className="w-full text-center text-xs font-bold text-pink-500 hover:text-pink-700 underline transition-colors pt-2"
-                >
-                  Reservar otro turno
-                </button>
-              </div>
-
             </div>
-          )}
 
-        </div>
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-200">
+              <button
+                type="button"
+                onClick={handleReiniciar}
+                className="w-full sm:w-auto px-4 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold"
+              >
+                Registrar Otro Turno
+              </button>
 
+              <a
+                href={getWhatsAppComprobanteUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors"
+              >
+                <WhatsAppIcon className="w-4 h-4 text-white" />
+                Enviar Comprobante por WhatsApp
+              </a>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

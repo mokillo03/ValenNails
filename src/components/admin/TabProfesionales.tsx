@@ -197,155 +197,161 @@ export default function TabProfesionales({
   };
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       
       {/* SECCIÓN 1: PROFESIONALES */}
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="font-serif text-2xl font-extrabold text-pink-950">
+            <h2 className="text-xl font-bold text-slate-900">
               Equipo de Profesionales
             </h2>
-            <p className="text-xs text-pink-700/80 font-medium">
-              Staff habilitado para recibir turnos en el sistema
+            <p className="text-xs text-slate-500">
+              Personal habilitado para atención de turnos
             </p>
           </div>
 
           <button
             onClick={abrirCrearProf}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-bold text-xs shadow-sm shadow-pink-200 transition-all"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition-colors"
           >
             <PlusIcon className="w-4 h-4" />
-            Nueva Profesional
+            Agregar Profesional
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {profesionales.map((p) => (
-            <div
-              key={p.id}
-              className={`p-5 rounded-3xl border bg-white shadow-sm flex flex-col justify-between transition-all ${
-                p.activo ? 'border-pink-200 shadow-pink-100/50' : 'border-pink-100 opacity-60 bg-pink-50/30'
-              }`}
-            >
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-200 to-rose-200 text-pink-800 flex items-center justify-center font-extrabold text-base shrink-0 border border-white">
-                  {p.nombre.charAt(0)}{p.apellido.charAt(0)}
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-serif font-bold text-pink-950 text-base">
-                    {p.nombre} {p.apellido}
-                  </h3>
-                  <p className="text-xs text-pink-500 font-bold">
-                    {p.especialidad || 'Manicurista'}
-                  </p>
-                  <div className="mt-2 text-pink-800/75 text-xs space-y-0.5 font-medium">
-                    <p>Tel: {p.telefono}</p>
-                    <p>DNI: {p.dni}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-4 mt-4 border-t border-pink-100 flex items-center justify-between">
-                <button
-                  onClick={() => toggleActivoProf(p)}
-                  className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase transition-all ${
-                    p.activo
-                      ? 'bg-emerald-100 text-emerald-800'
-                      : 'bg-pink-100 text-pink-600'
-                  }`}
-                >
-                  {p.activo ? 'Activa' : 'Inactiva'}
-                </button>
-
-                <button
-                  onClick={() => abrirEditarProf(p)}
-                  className="p-1.5 rounded-lg border border-pink-200 hover:bg-pink-100 text-pink-600"
-                  title="Editar datos"
-                >
-                  <EditIcon className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          ))}
+        <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr className="bg-slate-50 text-slate-600 uppercase tracking-wider text-[11px] border-b border-slate-200">
+                  <th className="py-3 px-4">Profesional</th>
+                  <th className="py-3 px-4">Especialidad</th>
+                  <th className="py-3 px-4">DNI</th>
+                  <th className="py-3 px-4">Teléfono</th>
+                  <th className="py-3 px-4">Estado</th>
+                  <th className="py-3 px-4 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                {profesionales.map((p) => (
+                  <tr key={p.id} className={`hover:bg-slate-50 ${!p.activo ? 'opacity-60' : ''}`}>
+                    <td className="py-3 px-4 font-bold text-slate-900">
+                      {p.nombre} {p.apellido}
+                    </td>
+                    <td className="py-3 px-4 text-slate-600">
+                      {p.especialidad || 'General'}
+                    </td>
+                    <td className="py-3 px-4 font-mono text-slate-700">
+                      {p.dni}
+                    </td>
+                    <td className="py-3 px-4 text-slate-700">
+                      {p.telefono}
+                    </td>
+                    <td className="py-3 px-4">
+                      <button
+                        onClick={() => toggleActivoProf(p)}
+                        className={`px-2.5 py-0.5 rounded text-[10px] font-bold uppercase border ${
+                          p.activo
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                            : 'bg-slate-100 text-slate-600 border-slate-200'
+                        }`}
+                      >
+                        {p.activo ? 'Activo' : 'Inactivo'}
+                      </button>
+                    </td>
+                    <td className="py-3 px-4 text-right">
+                      <button
+                        onClick={() => abrirEditarProf(p)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold text-xs"
+                      >
+                        <EditIcon className="w-3.5 h-3.5" />
+                        Editar
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
       {/* SECCIÓN 2: HORARIOS FIJOS DEL SALÓN */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-pink-200 shadow-sm shadow-pink-100/50 space-y-6">
+      <div className="bg-white rounded-lg p-6 border border-slate-200 space-y-5">
         <div>
-          <h3 className="font-serif text-xl font-extrabold text-pink-950">
+          <h3 className="text-base font-bold text-slate-900">
             Horarios Fijos de Atención
           </h3>
-          <p className="text-xs text-pink-700/80 font-medium mt-0.5">
-            Franjas horarias estándar disponibles para reservar turnos en la web.
+          <p className="text-xs text-slate-500 mt-0.5">
+            Configuración de bloques horarios disponibles para reservas en el sistema.
           </p>
         </div>
 
         <form onSubmit={handleCrearHorario} className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
-            <label className="text-xs font-bold text-pink-900">Agregar Horario:</label>
+            <label className="text-xs font-semibold text-slate-700">Nuevo Horario:</label>
             <input
               type="time"
               required
               value={nuevaHora}
               onChange={(e) => setNuevaHora(e.target.value)}
-              className="px-3 py-2 text-xs font-bold rounded-xl border border-pink-200 bg-pink-50/40 text-pink-950"
+              className="px-3 py-1.5 text-xs font-semibold rounded-md border border-slate-300 bg-white text-slate-900"
             />
           </div>
 
           <button
             type="submit"
             disabled={guardandoHora}
-            className="px-5 py-2 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-bold text-xs shadow-xs transition-all flex items-center gap-1.5"
+            className="px-4 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition-colors flex items-center gap-1.5"
           >
             <PlusIcon className="w-3.5 h-3.5" />
-            {guardandoHora ? 'Guardando...' : 'Añadir Slot'}
+            {guardandoHora ? 'Guardando...' : 'Agregar Horario'}
           </button>
         </form>
 
         {cargandoHorarios ? (
-          <div className="p-4 text-xs text-pink-600 font-bold">Cargando horarios configurados...</div>
+          <div className="p-4 text-xs text-slate-500">Cargando horarios configurados...</div>
         ) : horariosFijos.length === 0 ? (
-          <div className="p-4 text-xs text-pink-400 font-medium">No hay horarios fijos registrados aún.</div>
+          <div className="p-4 text-xs text-slate-400">No hay horarios fijos registrados aún.</div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
             {horariosFijos.map((h) => {
               const horaDisplay = normalizeTime(h.hora);
 
               return (
                 <div
                   key={h.id}
-                  className={`p-3 rounded-2xl border transition-all flex flex-col justify-between ${
+                  className={`p-3 rounded-lg border flex flex-col justify-between ${
                     h.activo
-                      ? 'bg-pink-50/50 border-pink-200'
-                      : 'bg-pink-50/20 border-pink-100 opacity-50'
+                      ? 'bg-slate-50 border-slate-200'
+                      : 'bg-slate-100/50 border-slate-200 opacity-50'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-serif font-extrabold text-sm text-pink-950">
+                    <span className="font-bold text-sm text-slate-900">
                       {horaDisplay} hs
                     </span>
                     <button
                       type="button"
                       onClick={() => handleEliminarHorario(h.id)}
-                      className="text-pink-400 hover:text-rose-600 p-0.5"
+                      className="text-slate-400 hover:text-red-600 p-0.5"
                       title="Eliminar este horario"
                     >
-                      <TrashIcon className="w-3 h-3" />
+                      <TrashIcon className="w-3.5 h-3.5" />
                     </button>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => toggleActivoHorario(h)}
-                    className={`w-full py-1 rounded-lg text-[10px] font-bold uppercase transition-all ${
+                    className={`w-full py-1 rounded text-[10px] font-bold uppercase border ${
                       h.activo
-                        ? 'bg-emerald-100 text-emerald-800'
-                        : 'bg-pink-100 text-pink-600'
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        : 'bg-slate-200 text-slate-600 border-slate-300'
                     }`}
                   >
-                    {h.activo ? 'Habilitado' : 'Pausado'}
+                    {h.activo ? 'Activo' : 'Pausado'}
                   </button>
                 </div>
               );
@@ -356,72 +362,72 @@ export default function TabProfesionales({
 
       {/* MODAL CREAR / EDITAR PROFESIONAL */}
       {modalProfAbierto && (
-        <div className="fixed inset-0 z-50 bg-pink-950/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
           <form
             onSubmit={handleSubmitProf}
-            className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-pink-100"
+            className="bg-white rounded-xl max-w-md w-full p-6 shadow-xl border border-slate-200"
           >
-            <h3 className="font-serif text-lg font-extrabold text-pink-950 mb-1">
-              {profEditando ? 'Editar Profesional' : 'Nueva Profesional'}
+            <h3 className="text-base font-bold text-slate-900 mb-1">
+              {profEditando ? 'Editar Profesional' : 'Agregar Profesional'}
             </h3>
-            <p className="text-xs text-pink-600 mb-4">
-              Ingresa los datos personales y de contacto del miembro del staff.
+            <p className="text-xs text-slate-500 mb-4">
+              Datos personales y especialidad del profesional.
             </p>
 
             <div className="space-y-3.5 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-pink-900 mb-1">Nombre *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Nombre *</label>
                   <input
                     type="text"
                     required
                     value={formProf.nombre}
                     onChange={(e) => setFormProf({ ...formProf, nombre: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-pink-200 bg-pink-50/30 text-pink-950"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-pink-900 mb-1">Apellido *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Apellido *</label>
                   <input
                     type="text"
                     required
                     value={formProf.apellido}
                     onChange={(e) => setFormProf({ ...formProf, apellido: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-pink-200 bg-pink-50/30 text-pink-950"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-bold text-pink-900 mb-1">Especialidad</label>
+                <label className="block font-semibold text-slate-700 mb-1">Especialidad</label>
                 <input
                   type="text"
-                  placeholder="Ej. Kapping Gel, Nail Art & Pedicuría"
+                  placeholder="Ej. Kapping Gel, Nail Art..."
                   value={formProf.especialidad}
                   onChange={(e) => setFormProf({ ...formProf, especialidad: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-pink-200 bg-pink-50/30 text-pink-950"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-pink-900 mb-1">DNI *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">DNI *</label>
                   <input
                     type="text"
                     required
                     value={formProf.dni}
                     onChange={(e) => setFormProf({ ...formProf, dni: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-pink-200 bg-pink-50/30 text-pink-950"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-pink-900 mb-1">Teléfono *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Teléfono *</label>
                   <input
                     type="text"
                     required
                     value={formProf.telefono}
                     onChange={(e) => setFormProf({ ...formProf, telefono: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-pink-200 bg-pink-50/30 text-pink-950"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
                   />
                 </div>
               </div>
@@ -432,10 +438,10 @@ export default function TabProfesionales({
                   id="profActivo"
                   checked={formProf.activo}
                   onChange={(e) => setFormProf({ ...formProf, activo: e.target.checked })}
-                  className="w-4 h-4 accent-pink-500 rounded-sm"
+                  className="w-4 h-4 accent-slate-900 rounded"
                 />
-                <label htmlFor="profActivo" className="font-bold text-pink-900 text-xs">
-                  Profesional activa (disponible para recibir turnos)
+                <label htmlFor="profActivo" className="font-semibold text-slate-700 text-xs">
+                  Profesional activo (habilitado para turnos)
                 </label>
               </div>
             </div>
@@ -444,14 +450,14 @@ export default function TabProfesionales({
               <button
                 type="button"
                 onClick={() => setModalProfAbierto(false)}
-                className="px-4 py-2 rounded-full border border-pink-200 text-pink-700 font-bold text-xs hover:bg-pink-50"
+                className="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={guardandoProf}
-                className="px-5 py-2 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-bold text-xs shadow-sm transition-all"
+                className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs"
               >
                 {guardandoProf ? 'Guardando...' : 'Guardar'}
               </button>

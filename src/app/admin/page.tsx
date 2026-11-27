@@ -18,12 +18,12 @@ import {
 } from '@/components/icons';
 
 const TABS = [
-  { id: 'turnos', label: 'Turnos & Agenda', icon: CalendarIcon },
-  { id: 'caja', label: 'Caja & Finanzas', icon: DollarSignIcon },
-  { id: 'historial', label: 'Historial Trabajos', icon: ClockIcon },
+  { id: 'turnos', label: 'Turnos y Agenda', icon: CalendarIcon },
+  { id: 'caja', label: 'Caja y Finanzas', icon: DollarSignIcon },
+  { id: 'historial', label: 'Historial de Trabajos', icon: ClockIcon },
   { id: 'servicios', label: 'Servicios', icon: SparklesIcon },
-  { id: 'profesionales', label: 'Profesionales & Horarios', icon: UserIcon },
-  { id: 'clientes', label: 'Base Clientes', icon: UserIcon },
+  { id: 'profesionales', label: 'Profesionales y Horarios', icon: UserIcon },
+  { id: 'clientes', label: 'Base de Clientes', icon: UserIcon },
 ];
 
 export default function AdminDashboardPage() {
@@ -55,8 +55,8 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       
-      {/* Navegación por Pestañas en Rosa Pastel */}
-      <div className="bg-white rounded-2xl p-1.5 border border-pink-200 shadow-sm shadow-pink-100/50 flex overflow-x-auto scrollbar-none gap-1.5">
+      {/* Navegación por Pestañas sobria */}
+      <div className="bg-white rounded-lg p-1.5 border border-slate-200 shadow-2xs flex overflow-x-auto gap-1">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const isActiva = tabActiva === tab.id;
@@ -65,13 +65,13 @@ export default function AdminDashboardPage() {
             <button
               key={tab.id}
               onClick={() => setTabActiva(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-semibold whitespace-nowrap transition-colors ${
                 isActiva
-                  ? 'bg-gradient-to-r from-pink-400 to-rose-400 text-white shadow-sm shadow-pink-200'
-                  : 'text-pink-800 hover:text-pink-950 hover:bg-pink-50'
+                  ? 'bg-slate-900 text-white'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
               }`}
             >
-              <Icon className={`w-4 h-4 ${isActiva ? 'text-white' : 'text-pink-400'}`} />
+              <Icon className={`w-4 h-4 ${isActiva ? 'text-slate-300' : 'text-slate-400'}`} />
               <span>{tab.label}</span>
             </button>
           );
@@ -80,10 +80,10 @@ export default function AdminDashboardPage() {
 
       {/* Contenido de la Pestaña Activa */}
       {cargandoBase ? (
-        <div className="p-16 text-center bg-white rounded-3xl border border-pink-200 flex items-center justify-center gap-3 shadow-xs">
-          <div className="w-5 h-5 border-2 border-pink-400 border-t-transparent rounded-full animate-spin" />
-          <span className="text-xs font-bold text-pink-700">
-            Cargando datos del salón...
+        <div className="p-12 text-center bg-white rounded-xl border border-slate-200 flex items-center justify-center gap-2.5">
+          <div className="w-5 h-5 border-2 border-slate-800 border-t-transparent rounded-full animate-spin" />
+          <span className="text-xs font-semibold text-slate-600">
+            Cargando datos del sistema...
           </span>
         </div>
       ) : (

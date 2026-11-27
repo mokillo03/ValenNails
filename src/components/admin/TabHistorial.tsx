@@ -79,25 +79,25 @@ export default function TabHistorial({ profesionales }: Props) {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       
       {/* Encabezado */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="font-serif text-2xl font-extrabold text-pink-950">
+          <h2 className="text-xl font-bold text-slate-900">
             Historial de Trabajos Realizados
           </h2>
-          <p className="text-xs text-pink-700/80 font-medium">
-            Registro histórico de todos los turnos finalizados y atendidos en el salón
+          <p className="text-xs text-slate-500">
+            Registro histórico de todos los turnos finalizados y atendidos
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="px-4 py-2 bg-pink-100/80 border border-pink-200 rounded-xl text-xs">
-            <span className="text-pink-600 block text-[10px] uppercase font-bold">
+        <div className="flex items-center gap-2.5">
+          <div className="px-3.5 py-2 bg-white border border-slate-200 rounded-lg text-xs">
+            <span className="text-slate-500 block text-[10px] uppercase font-semibold">
               Total Trabajos Filtrados
             </span>
-            <span className="font-serif text-base font-extrabold text-pink-950">
+            <span className="text-sm font-bold text-slate-900">
               {formatCurrency(totalRecaudado)} ({historialFiltrado.length} servicios)
             </span>
           </div>
@@ -105,7 +105,7 @@ export default function TabHistorial({ profesionales }: Props) {
           <button
             onClick={cargarHistorial}
             disabled={cargando}
-            className="p-2.5 rounded-xl border border-pink-200 bg-white hover:bg-pink-50 text-pink-600 shadow-2xs"
+            className="p-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700"
             title="Refrescar"
           >
             <RefreshCwIcon className={`w-4 h-4 ${cargando ? 'animate-spin' : ''}`} />
@@ -114,22 +114,22 @@ export default function TabHistorial({ profesionales }: Props) {
       </div>
 
       {/* Barra de Filtros */}
-      <div className="bg-white p-4 rounded-2xl border border-pink-200 shadow-xs flex flex-wrap items-center gap-3">
+      <div className="bg-white p-3.5 rounded-lg border border-slate-200 flex flex-wrap items-center gap-3">
         <div className="relative flex-1 min-w-[200px]">
           <input
             type="text"
             placeholder="Buscar por cliente, DNI o servicio..."
             value={busquedaCliente}
             onChange={(e) => setBusquedaCliente(e.target.value)}
-            className="w-full text-xs pl-8 pr-3 py-2 rounded-xl border border-pink-200 bg-pink-50/40 text-pink-950 placeholder:text-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-300 font-medium"
+            className="w-full text-xs pl-8 pr-3 py-2 rounded-md border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900"
           />
-          <SearchIcon className="w-3.5 h-3.5 text-pink-400 absolute left-2.5 top-2.5" />
+          <SearchIcon className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
         </div>
 
         <select
           value={filtroProfesional}
           onChange={(e) => setFiltroProfesional(e.target.value)}
-          className="text-xs px-3 py-2 rounded-xl border border-pink-200 bg-pink-50/40 text-pink-950 font-semibold"
+          className="text-xs px-3 py-2 rounded-md border border-slate-300 bg-white text-slate-800 font-medium"
         >
           <option value="todos">Todas las Profesionales</option>
           {profesionales.map((p) => (
@@ -139,20 +139,20 @@ export default function TabHistorial({ profesionales }: Props) {
           ))}
         </select>
 
-        <div className="flex items-center gap-1.5 text-xs text-pink-700 font-semibold">
+        <div className="flex items-center gap-1.5 text-xs text-slate-600 font-medium">
           <span>Desde:</span>
           <input
             type="date"
             value={fechaDesde}
             onChange={(e) => setFechaDesde(e.target.value)}
-            className="px-2.5 py-1.5 rounded-xl border border-pink-200 bg-pink-50/40 text-pink-950"
+            className="px-2.5 py-1.5 rounded-md border border-slate-300 bg-white text-slate-800"
           />
           <span>Hasta:</span>
           <input
             type="date"
             value={fechaHasta}
             onChange={(e) => setFechaHasta(e.target.value)}
-            className="px-2.5 py-1.5 rounded-xl border border-pink-200 bg-pink-50/40 text-pink-950"
+            className="px-2.5 py-1.5 rounded-md border border-slate-300 bg-white text-slate-800"
           />
           {(fechaDesde || fechaHasta || busquedaCliente || filtroProfesional !== 'todos') && (
             <button
@@ -162,7 +162,7 @@ export default function TabHistorial({ profesionales }: Props) {
                 setBusquedaCliente('');
                 setFiltroProfesional('todos');
               }}
-              className="text-xs text-pink-500 hover:text-pink-700 font-bold underline ml-1"
+              className="text-xs text-slate-500 hover:text-slate-900 font-semibold underline ml-1"
             >
               Limpiar
             </button>
@@ -172,67 +172,67 @@ export default function TabHistorial({ profesionales }: Props) {
 
       {/* Tabla de Historial */}
       {cargando ? (
-        <div className="p-12 text-center bg-white rounded-2xl border border-pink-200 flex items-center justify-center gap-2">
-          <div className="w-5 h-5 border-2 border-pink-400 border-t-transparent rounded-full animate-spin" />
-          <span className="text-xs font-bold text-pink-700">Cargando historial...</span>
+        <div className="p-10 text-center bg-white rounded-lg border border-slate-200 flex items-center justify-center gap-2">
+          <div className="w-4 h-4 border-2 border-slate-800 border-t-transparent rounded-full animate-spin" />
+          <span className="text-xs font-medium text-slate-600">Cargando historial...</span>
         </div>
       ) : historialFiltrado.length === 0 ? (
-        <div className="p-12 text-center bg-white rounded-2xl border-2 border-dashed border-pink-200">
-          <CalendarIcon className="w-8 h-8 text-pink-300 mx-auto mb-2" />
-          <p className="text-sm font-bold text-pink-900">No hay trabajos completados con los filtros actuales.</p>
+        <div className="p-10 text-center bg-white rounded-lg border border-slate-200">
+          <CalendarIcon className="w-6 h-6 text-slate-400 mx-auto mb-2" />
+          <p className="text-sm font-semibold text-slate-700">No hay trabajos completados con los filtros actuales.</p>
         </div>
       ) : (
-        <div className="bg-white rounded-2xl border border-pink-200 shadow-xs overflow-hidden">
+        <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-pink-50/80 text-pink-700 uppercase tracking-wider text-[10px] border-b border-pink-200">
+                <tr className="bg-slate-50 text-slate-600 uppercase tracking-wider text-[11px] border-b border-slate-200">
                   <th className="py-3 px-4">Fecha</th>
                   <th className="py-3 px-4">Cliente</th>
-                  <th className="py-3 px-4">DNI / Tel</th>
+                  <th className="py-3 px-4">DNI / Teléfono</th>
                   <th className="py-3 px-4">Servicio Realizado</th>
                   <th className="py-3 px-4">Profesional</th>
                   <th className="py-3 px-4">Método Cobro</th>
                   <th className="py-3 px-4 text-right">Monto Total</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-pink-100">
+              <tbody className="divide-y divide-slate-200">
                 {historialFiltrado.map((item) => (
-                  <tr key={item.id} className="hover:bg-pink-50/40">
-                    <td className="py-3 px-4 font-semibold text-pink-900">
+                  <tr key={item.id} className="hover:bg-slate-50">
+                    <td className="py-3 px-4 font-semibold text-slate-900">
                       <div>{formatShortDate(item.fecha_hora)}</div>
-                      <div className="text-[10px] text-pink-500">{formatTimeOnly(item.fecha_hora)} hs</div>
+                      <div className="text-[11px] text-slate-500">{formatTimeOnly(item.fecha_hora)} hs</div>
                     </td>
 
-                    <td className="py-3 px-4 font-bold text-pink-950">
+                    <td className="py-3 px-4 font-bold text-slate-900">
                       {item.cliente?.nombre} {item.cliente?.apellido}
                     </td>
 
-                    <td className="py-3 px-4 text-pink-600 text-[11px]">
+                    <td className="py-3 px-4 text-slate-600 text-[11px]">
                       <div>DNI: {item.cliente?.dni}</div>
                       <div>{item.cliente?.telefono}</div>
                     </td>
 
                     <td className="py-3 px-4">
-                      <span className="font-bold text-pink-900 block">
+                      <span className="font-semibold text-slate-900 block">
                         {item.servicio?.nombre}
                       </span>
-                      <span className="text-[10px] text-pink-500">
-                        {item.servicio?.categoria || 'Manicuría'}
+                      <span className="text-[11px] text-slate-500">
+                        {item.servicio?.categoria || 'General'}
                       </span>
                     </td>
 
-                    <td className="py-3 px-4 font-semibold text-pink-900">
+                    <td className="py-3 px-4 font-medium text-slate-800">
                       {item.profesional?.nombre} {item.profesional?.apellido}
                     </td>
 
                     <td className="py-3 px-4">
-                      <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-pink-100 text-pink-800 border border-pink-200">
+                      <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-100 text-slate-700 border border-slate-200">
                         {item.metodo_pago}
                       </span>
                     </td>
 
-                    <td className="py-3 px-4 text-right font-serif font-extrabold text-pink-950 text-sm">
+                    <td className="py-3 px-4 text-right font-bold text-slate-900 text-sm">
                       {formatCurrency(item.precio_cobrado)}
                     </td>
                   </tr>
