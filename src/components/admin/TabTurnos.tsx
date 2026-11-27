@@ -316,26 +316,26 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
     <div className="space-y-5">
       
       {errorMsg && (
-        <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg">
+        <div className="p-3.5 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl">
           {errorMsg}
         </div>
       )}
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">
+          <h2 className="text-xl font-serif font-bold text-[#2D2928]">
             Gestión de Turnos y Agenda
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#6E6563]">
             Control de citas pendientes, confirmadas y cobro final
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <button
             onClick={cargarTurnos}
             disabled={cargando}
-            className="p-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition-colors"
+            className="p-2.5 rounded-xl border border-[#F3E6E3] bg-[#FFFFFF] hover:bg-[#FCECE8] text-[#8C4A3E] transition-colors shadow-2xs"
             title="Refrescar lista"
           >
             <RefreshCwIcon className={`w-4 h-4 ${cargando ? 'animate-spin' : ''}`} />
@@ -343,7 +343,7 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
 
           <button
             onClick={() => setModalCrearManual(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#E5988B] hover:bg-[#D68274] text-white text-xs font-semibold shadow-2xs transition-colors"
           >
             <PlusIcon className="w-4 h-4" />
             Nuevo Turno Manual
@@ -352,79 +352,79 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
         <div
           onClick={() => setFiltroEstado('pendiente')}
-          className={`p-4 rounded-lg border cursor-pointer transition-all ${
+          className={`p-4 rounded-2xl border cursor-pointer transition-all ${
             filtroEstado === 'pendiente'
-              ? 'bg-amber-50 border-amber-400 ring-1 ring-amber-400'
-              : 'bg-white border-slate-200 hover:border-slate-300'
+              ? 'bg-[#FCECE8] border-[#E5988B] ring-1 ring-[#E5988B]'
+              : 'bg-[#FFFFFF] border-[#F3E6E3] hover:border-[#E5988B]/60'
           }`}
         >
-          <span className="text-[11px] font-semibold text-amber-700 uppercase tracking-wider block">
+          <span className="text-[11px] font-bold text-[#8C4A3E] uppercase tracking-wider block">
             Pendientes
           </span>
-          <span className="text-2xl font-bold text-slate-900 mt-0.5 block">
+          <span className="text-2xl font-serif font-bold text-[#2D2928] mt-0.5 block">
             {countPendientes}
           </span>
-          <span className="text-[11px] text-slate-500 block">Esperando seña</span>
+          <span className="text-[11px] text-[#6E6563] block">Esperando seña</span>
         </div>
 
         <div
           onClick={() => setFiltroEstado('confirmado')}
-          className={`p-4 rounded-lg border cursor-pointer transition-all ${
+          className={`p-4 rounded-2xl border cursor-pointer transition-all ${
             filtroEstado === 'confirmado'
-              ? 'bg-blue-50 border-blue-400 ring-1 ring-blue-400'
-              : 'bg-white border-slate-200 hover:border-slate-300'
+              ? 'bg-[#FCECE8] border-[#E5988B] ring-1 ring-[#E5988B]'
+              : 'bg-[#FFFFFF] border-[#F3E6E3] hover:border-[#E5988B]/60'
           }`}
         >
-          <span className="text-[11px] font-semibold text-blue-700 uppercase tracking-wider block">
+          <span className="text-[11px] font-bold text-[#8C4A3E] uppercase tracking-wider block">
             Confirmados
           </span>
-          <span className="text-2xl font-bold text-slate-900 mt-0.5 block">
+          <span className="text-2xl font-serif font-bold text-[#2D2928] mt-0.5 block">
             {countConfirmados}
           </span>
-          <span className="text-[11px] text-slate-500 block">En agenda</span>
+          <span className="text-[11px] text-[#6E6563] block">En agenda activa</span>
         </div>
 
         <div
           onClick={() => setFiltroEstado('completado')}
-          className={`p-4 rounded-lg border cursor-pointer transition-all ${
+          className={`p-4 rounded-2xl border cursor-pointer transition-all ${
             filtroEstado === 'completado'
               ? 'bg-emerald-50 border-emerald-400 ring-1 ring-emerald-400'
-              : 'bg-white border-slate-200 hover:border-slate-300'
+              : 'bg-[#FFFFFF] border-[#F3E6E3] hover:border-[#E5988B]/60'
           }`}
         >
-          <span className="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider block">
+          <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider block">
             Completados
           </span>
-          <span className="text-2xl font-bold text-slate-900 mt-0.5 block">
+          <span className="text-2xl font-serif font-bold text-[#2D2928] mt-0.5 block">
             {countCompletados}
           </span>
-          <span className="text-[11px] text-slate-500 block">Cobrados</span>
+          <span className="text-[11px] text-[#6E6563] block">Cobrados en caja</span>
         </div>
 
         <div
           onClick={() => setFiltroEstado('todos')}
-          className={`p-4 rounded-lg border cursor-pointer transition-all ${
+          className={`p-4 rounded-2xl border cursor-pointer transition-all ${
             filtroEstado === 'todos'
-              ? 'bg-slate-100 border-slate-400 ring-1 ring-slate-400'
-              : 'bg-white border-slate-200 hover:border-slate-300'
+              ? 'bg-[#FCECE8] border-[#E5988B] ring-1 ring-[#E5988B]'
+              : 'bg-[#FFFFFF] border-[#F3E6E3] hover:border-[#E5988B]/60'
           }`}
         >
-          <span className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider block">
+          <span className="text-[11px] font-bold text-[#6E6563] uppercase tracking-wider block">
             Total Registros
           </span>
-          <span className="text-2xl font-bold text-slate-900 mt-0.5 block">
+          <span className="text-2xl font-serif font-bold text-[#2D2928] mt-0.5 block">
             {turnos.length}
           </span>
-          <span className="text-[11px] text-slate-500 block">Ver todos</span>
+          <span className="text-[11px] text-[#6E6563] block">Ver todos</span>
         </div>
       </div>
 
       {/* Barra de Filtros */}
-      <div className="bg-white p-3.5 rounded-lg border border-slate-200 flex flex-wrap items-center gap-3">
-        <div className="flex items-center gap-1.5 text-xs text-slate-600 font-semibold">
+      <div className="bg-[#FFFFFF] p-4 rounded-2xl border border-[#F3E6E3] shadow-2xs flex flex-wrap items-center gap-3">
+        <div className="flex items-center gap-1.5 text-xs text-[#8C4A3E] font-semibold">
           <FilterIcon className="w-3.5 h-3.5" />
           Filtrar por:
         </div>
@@ -432,7 +432,7 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
         <select
           value={filtroEstado}
           onChange={(e) => setFiltroEstado(e.target.value)}
-          className="text-xs px-3 py-1.5 rounded-md border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900 font-medium"
+          className="text-xs px-3 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928] focus:outline-none focus:ring-2 focus:ring-[#E5988B] font-medium"
         >
           <option value="todos">Todos los Estados</option>
           <option value="pendiente">Pendientes</option>
@@ -444,7 +444,7 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
         <select
           value={filtroProfesional}
           onChange={(e) => setFiltroProfesional(e.target.value)}
-          className="text-xs px-3 py-1.5 rounded-md border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900 font-medium"
+          className="text-xs px-3 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928] focus:outline-none focus:ring-2 focus:ring-[#E5988B] font-medium"
         >
           <option value="todos">Todas las Profesionales</option>
           {profesionales.map((p) => (
@@ -459,12 +459,12 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
             type="date"
             value={filtroFecha}
             onChange={(e) => setFiltroFecha(e.target.value)}
-            className="text-xs px-3 py-1.5 rounded-md border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900 font-medium"
+            className="text-xs px-3 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928] focus:outline-none focus:ring-2 focus:ring-[#E5988B] font-medium"
           />
           {filtroFecha && (
             <button
               onClick={() => setFiltroFecha('')}
-              className="text-xs text-slate-500 hover:text-slate-900 font-medium underline"
+              className="text-xs text-[#8C4A3E] hover:text-[#2D2928] font-semibold underline"
             >
               Limpiar
             </button>
@@ -474,93 +474,93 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
 
       {/* Tabla de Turnos */}
       {cargando ? (
-        <div className="p-10 text-center bg-white rounded-lg border border-slate-200 flex items-center justify-center gap-2.5">
-          <div className="w-4 h-4 border-2 border-slate-800 border-t-transparent rounded-full animate-spin" />
-          <span className="text-xs font-medium text-slate-600">Cargando turnos...</span>
+        <div className="p-10 text-center bg-[#FFFFFF] rounded-2xl border border-[#F3E6E3] flex items-center justify-center gap-2.5">
+          <div className="w-4 h-4 border-2 border-[#E5988B] border-t-transparent rounded-full animate-spin" />
+          <span className="text-xs font-medium text-[#6E6563]">Cargando turnos...</span>
         </div>
       ) : turnosFiltrados.length === 0 ? (
-        <div className="p-10 text-center bg-white rounded-lg border border-slate-200">
-          <CalendarIcon className="w-6 h-6 text-slate-400 mx-auto mb-2" />
-          <p className="text-sm font-semibold text-slate-700">No se encontraron turnos con los filtros seleccionados.</p>
+        <div className="p-10 text-center bg-[#FFFFFF] rounded-2xl border border-[#F3E6E3]">
+          <CalendarIcon className="w-6 h-6 text-[#E5988B] mx-auto mb-2" />
+          <p className="text-sm font-semibold text-[#2D2928]">No se encontraron turnos con los filtros seleccionados.</p>
         </div>
       ) : (
-        <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
+        <div className="bg-[#FFFFFF] rounded-2xl border border-[#F3E6E3] shadow-2xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase tracking-wider text-[11px]">
-                  <th className="py-3 px-4">ID</th>
-                  <th className="py-3 px-4">Fecha y Hora</th>
-                  <th className="py-3 px-4">Cliente</th>
-                  <th className="py-3 px-4">Servicio</th>
-                  <th className="py-3 px-4">Profesional</th>
-                  <th className="py-3 px-4">Importe / Seña</th>
-                  <th className="py-3 px-4">Estado</th>
-                  <th className="py-3 px-4 text-right">Acciones</th>
+                <tr className="bg-[#FDF9F8] border-b border-[#F3E6E3] text-[#6E6563] font-semibold uppercase tracking-wider text-[11px]">
+                  <th className="py-3.5 px-4">ID</th>
+                  <th className="py-3.5 px-4">Fecha y Hora</th>
+                  <th className="py-3.5 px-4">Clienta</th>
+                  <th className="py-3.5 px-4">Servicio</th>
+                  <th className="py-3.5 px-4">Profesional</th>
+                  <th className="py-3.5 px-4">Importe / Seña</th>
+                  <th className="py-3.5 px-4">Estado</th>
+                  <th className="py-3.5 px-4 text-right">Acciones</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-[#F3E6E3]">
                 {turnosFiltrados.map((turno) => {
                   const estadoBadgeColor = {
-                    pendiente: 'bg-amber-100 text-amber-800 border-amber-200',
-                    confirmado: 'bg-blue-100 text-blue-800 border-blue-200',
-                    completado: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-                    cancelado: 'bg-slate-100 text-slate-500 border-slate-200 line-through',
+                    pendiente: 'bg-amber-50 text-amber-800 border-amber-200',
+                    confirmado: 'bg-[#FCECE8] text-[#8C4A3E] border-[#E5988B]/50',
+                    completado: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+                    cancelado: 'bg-stone-100 text-stone-400 border-stone-200 line-through',
                   }[turno.estado];
 
                   return (
-                    <tr key={turno.id} className="hover:bg-slate-50 transition-colors">
-                      <td className="py-3 px-4 font-mono text-slate-500 font-semibold">
+                    <tr key={turno.id} className="hover:bg-[#FDF9F8] transition-colors">
+                      <td className="py-3 px-4 font-mono text-[#6E6563] font-semibold">
                         #{turno.id}
                       </td>
 
                       <td className="py-3 px-4">
-                        <div className="font-semibold text-slate-900">
+                        <div className="font-semibold text-[#2D2928]">
                           {formatShortDate(turno.fecha_hora)}
                         </div>
-                        <div className="text-[11px] text-slate-500 flex items-center gap-1">
-                          <ClockIcon className="w-3 h-3 text-slate-400" />
+                        <div className="text-[11px] text-[#8C4A3E] font-medium flex items-center gap-1">
+                          <ClockIcon className="w-3 h-3 text-[#E5988B]" />
                           {formatTimeOnly(turno.fecha_hora)} hs
                         </div>
                       </td>
 
                       <td className="py-3 px-4">
-                        <div className="font-semibold text-slate-900">
+                        <div className="font-semibold text-[#2D2928]">
                           {turno.cliente?.nombre} {turno.cliente?.apellido}
                         </div>
-                        <div className="text-[11px] text-slate-500 flex items-center gap-1">
-                          <PhoneIcon className="w-3 h-3 text-slate-400" />
+                        <div className="text-[11px] text-[#6E6563] flex items-center gap-1">
+                          <PhoneIcon className="w-3 h-3 text-[#E5988B]" />
                           {turno.cliente?.telefono} (DNI: {turno.cliente?.dni})
                         </div>
                       </td>
 
                       <td className="py-3 px-4">
-                        <div className="font-semibold text-slate-800">
+                        <div className="font-semibold text-[#2D2928]">
                           {turno.servicio?.nombre || 'Servicio'}
                         </div>
-                        <div className="text-[11px] text-slate-400">
+                        <div className="text-[11px] text-[#6E6563]">
                           {turno.servicio?.duracion || 60} min
                         </div>
                       </td>
 
                       <td className="py-3 px-4">
-                        <span className="font-medium text-slate-800">
+                        <span className="font-medium text-[#2D2928]">
                           {turno.profesional?.nombre} {turno.profesional?.apellido}
                         </span>
                       </td>
 
                       <td className="py-3 px-4">
-                        <div className="font-bold text-slate-900">
+                        <div className="font-bold text-[#2D2928]">
                           {formatCurrency(turno.precio_cobrado)}
                         </div>
-                        <div className="text-[11px] text-slate-500">
+                        <div className="text-[11px] text-[#6E6563]">
                           Seña: <strong className="text-emerald-700">{formatCurrency(turno.sena)}</strong>
                         </div>
                       </td>
 
                       <td className="py-3 px-4">
                         <span
-                          className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border ${estadoBadgeColor}`}
+                          className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${estadoBadgeColor}`}
                         >
                           {turno.estado}
                         </span>
@@ -571,7 +571,7 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
                           {turno.estado === 'pendiente' && (
                             <button
                               onClick={() => abrirConfirmar(turno)}
-                              className="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px] transition-colors"
+                              className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px] transition-colors"
                               title="Confirmar turno y registrar seña"
                             >
                               Confirmar
@@ -581,7 +581,7 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
                           {turno.estado === 'confirmado' && (
                             <button
                               onClick={() => abrirCompletar(turno)}
-                              className="px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 text-white font-semibold text-[11px] transition-colors"
+                              className="px-3 py-1 rounded-lg bg-[#E5988B] hover:bg-[#D68274] text-white font-semibold text-[11px] transition-colors"
                               title="Marcar completado y registrar saldo en caja"
                             >
                               Completar
@@ -591,7 +591,7 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
                           {turno.estado !== 'completado' && turno.estado !== 'cancelado' && (
                             <button
                               onClick={() => abrirEditar(turno)}
-                              className="p-1.5 rounded border border-slate-200 hover:bg-slate-100 text-slate-600"
+                              className="p-1.5 rounded-lg border border-[#F3E6E3] hover:bg-[#FCECE8] text-[#8C4A3E]"
                               title="Editar turno"
                             >
                               <EditIcon className="w-3.5 h-3.5" />
@@ -601,7 +601,7 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
                           {turno.estado !== 'cancelado' && (
                             <button
                               onClick={() => setModalCancelarTurno(turno)}
-                              className="p-1.5 rounded border border-red-200 hover:bg-red-50 text-red-600"
+                              className="p-1.5 rounded-lg border border-red-200 hover:bg-red-50 text-red-600"
                               title="Cancelar y liberar horario"
                             >
                               <XIcon className="w-3.5 h-3.5" />
@@ -620,36 +620,36 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
 
       {/* MODAL CONFIRMAR TURNO */}
       {modalConfirmarTurno && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-xl border border-slate-200">
-            <h3 className="text-base font-bold text-slate-900 mb-1">
+        <div className="fixed inset-0 z-50 bg-[#2D2928]/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[#FFFFFF] rounded-2xl max-w-md w-full p-6 shadow-xl border border-[#F3E6E3]">
+            <h3 className="text-base font-serif font-bold text-[#2D2928] mb-1">
               Confirmar Turno #{modalConfirmarTurno.id}
             </h3>
-            <p className="text-xs text-slate-500 mb-4">
-              Cliente: {modalConfirmarTurno.cliente?.nombre} {modalConfirmarTurno.cliente?.apellido} — {modalConfirmarTurno.servicio?.nombre}
+            <p className="text-xs text-[#6E6563] mb-4">
+              Clienta: {modalConfirmarTurno.cliente?.nombre} {modalConfirmarTurno.cliente?.apellido} — {modalConfirmarTurno.servicio?.nombre}
             </p>
 
             <div className="space-y-4 text-xs">
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">
+                <label className="block font-semibold text-[#2D2928] mb-1">
                   Monto de Seña Recibida ($ ARS)
                 </label>
                 <input
                   type="number"
                   value={montoSena}
                   onChange={(e) => setMontoSena(Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold text-sm text-slate-900"
+                  className="w-full px-3.5 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] font-bold text-sm text-[#2D2928]"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">
+                <label className="block font-semibold text-[#2D2928] mb-1">
                   Método de Pago de la Seña
                 </label>
                 <select
                   value={metodoPagoSena}
                   onChange={(e) => setMetodoPagoSena(e.target.value as MetodoPago)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 font-medium text-slate-900"
+                  className="w-full px-3.5 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] font-medium text-[#2D2928]"
                 >
                   <option value="transferencia">Transferencia Bancaria / MP</option>
                   <option value="efectivo">Efectivo</option>
@@ -662,7 +662,7 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
               <button
                 type="button"
                 onClick={() => setModalConfirmarTurno(null)}
-                className="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 text-xs"
+                className="px-4 py-2 rounded-xl border border-[#F3E6E3] text-[#6E6563] font-semibold hover:bg-[#FDF9F8] text-xs"
               >
                 Cancelar
               </button>
@@ -670,7 +670,7 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
                 type="button"
                 disabled={guardandoConfirmacion}
                 onClick={ejecutarConfirmar}
-                className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors"
+                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors"
               >
                 {guardandoConfirmacion ? 'Confirmando...' : 'Confirmar Turno'}
               </button>
@@ -681,17 +681,17 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
 
       {/* MODAL COMPLETAR TURNO */}
       {modalCompletarTurno && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-xl border border-slate-200">
-            <h3 className="text-base font-bold text-slate-900 mb-1">
+        <div className="fixed inset-0 z-50 bg-[#2D2928]/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[#FFFFFF] rounded-2xl max-w-md w-full p-6 shadow-xl border border-[#F3E6E3]">
+            <h3 className="text-base font-serif font-bold text-[#2D2928] mb-1">
               Completar Turno #{modalCompletarTurno.id}
             </h3>
-            <p className="text-xs text-slate-500 mb-4">
+            <p className="text-xs text-[#6E6563] mb-4">
               Registra el cobro final del saldo restante. Se creará automáticamente el ingreso en caja.
             </p>
 
-            <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200 space-y-1.5 text-xs mb-4">
-              <div className="flex justify-between text-slate-700">
+            <div className="bg-[#FCECE8] p-4 rounded-xl border border-[#E5988B]/50 space-y-1.5 text-xs mb-4">
+              <div className="flex justify-between text-[#2D2928]">
                 <span>Precio Total:</span>
                 <span className="font-bold">{formatCurrency(modalCompletarTurno.precio_cobrado)}</span>
               </div>
@@ -699,7 +699,7 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
                 <span>Seña Abonada:</span>
                 <span className="font-bold">- {formatCurrency(modalCompletarTurno.sena)}</span>
               </div>
-              <div className="flex justify-between pt-1 border-t border-slate-200 font-bold text-slate-900 text-sm">
+              <div className="flex justify-between pt-1.5 border-t border-[#E5988B]/40 font-bold text-[#2D2928] text-sm">
                 <span>Saldo Restante:</span>
                 <span>{formatCurrency(saldoCobrado)}</span>
               </div>
@@ -707,25 +707,25 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
 
             <div className="space-y-4 text-xs">
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">
+                <label className="block font-semibold text-[#2D2928] mb-1">
                   Monto Cobrado al Finalizar ($ ARS)
                 </label>
                 <input
                   type="number"
                   value={saldoCobrado}
                   onChange={(e) => setSaldoCobrado(Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold text-sm text-slate-900"
+                  className="w-full px-3.5 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] font-bold text-sm text-[#2D2928]"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">
+                <label className="block font-semibold text-[#2D2928] mb-1">
                   Método de Pago del Saldo
                 </label>
                 <select
                   value={metodoPagoSaldo}
                   onChange={(e) => setMetodoPagoSaldo(e.target.value as MetodoPago)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 font-medium text-slate-900"
+                  className="w-full px-3.5 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] font-medium text-[#2D2928]"
                 >
                   <option value="efectivo">Efectivo</option>
                   <option value="transferencia">Transferencia Bancaria / MP</option>
@@ -738,7 +738,7 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
               <button
                 type="button"
                 onClick={() => setModalCompletarTurno(null)}
-                className="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 text-xs"
+                className="px-4 py-2 rounded-xl border border-[#F3E6E3] text-[#6E6563] font-semibold hover:bg-[#FDF9F8] text-xs"
               >
                 Cancelar
               </button>
@@ -746,7 +746,7 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
                 type="button"
                 disabled={guardandoCompletado}
                 onClick={ejecutarCompletar}
-                className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition-colors"
+                className="px-5 py-2 rounded-xl bg-[#E5988B] hover:bg-[#D68274] text-white font-semibold text-xs transition-colors"
               >
                 {guardandoCompletado ? 'Guardando...' : 'Completar y Cobrar'}
               </button>
@@ -757,20 +757,20 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
 
       {/* MODAL CANCELAR TURNO */}
       {modalCancelarTurno && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
-            <h3 className="text-base font-bold text-slate-900 mb-2">
+        <div className="fixed inset-0 z-50 bg-[#2D2928]/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[#FFFFFF] rounded-2xl max-w-sm w-full p-6 shadow-xl border border-[#F3E6E3]">
+            <h3 className="text-base font-serif font-bold text-[#2D2928] mb-2">
               ¿Cancelar el turno #{modalCancelarTurno.id}?
             </h3>
-            <p className="text-xs text-slate-600 mb-6">
-              Esta acción liberará de inmediato el horario en la agenda para que otro cliente pueda reservarlo.
+            <p className="text-xs text-[#6E6563] mb-6">
+              Esta acción liberará de inmediato el horario en la agenda para que otra clienta pueda reservarlo.
             </p>
 
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setModalCancelarTurno(null)}
-                className="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
+                className="px-4 py-2 rounded-xl border border-[#F3E6E3] text-[#6E6563] font-semibold text-xs hover:bg-[#FDF9F8]"
               >
                 Volver
               </button>
@@ -778,7 +778,7 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
                 type="button"
                 disabled={guardandoCancelado}
                 onClick={ejecutarCancelar}
-                className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold text-xs"
+                className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-xs"
               >
                 {guardandoCancelado ? 'Cancelando...' : 'Sí, Cancelar Turno'}
               </button>
@@ -789,40 +789,40 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
 
       {/* MODAL EDITAR TURNO */}
       {modalEditarTurno && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-xl border border-slate-200">
-            <h3 className="text-base font-bold text-slate-900 mb-3">
+        <div className="fixed inset-0 z-50 bg-[#2D2928]/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[#FFFFFF] rounded-2xl max-w-md w-full p-6 shadow-xl border border-[#F3E6E3]">
+            <h3 className="text-base font-serif font-bold text-[#2D2928] mb-3">
               Editar Turno #{modalEditarTurno.id}
             </h3>
 
             <div className="space-y-3 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Fecha</label>
+                  <label className="block font-semibold text-[#2D2928] mb-1">Fecha</label>
                   <input
                     type="date"
                     value={editFecha}
                     onChange={(e) => setEditFecha(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                    className="w-full px-3 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Hora (HH:mm)</label>
+                  <label className="block font-semibold text-[#2D2928] mb-1">Hora (HH:mm)</label>
                   <input
                     type="time"
                     value={editHora}
                     onChange={(e) => setEditHora(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                    className="w-full px-3 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Servicio</label>
+                <label className="block font-semibold text-[#2D2928] mb-1">Servicio</label>
                 <select
                   value={editServicioId}
                   onChange={(e) => setEditServicioId(Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                  className="w-full px-3 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                 >
                   {servicios.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -833,11 +833,11 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Profesional</label>
+                <label className="block font-semibold text-[#2D2928] mb-1">Profesional</label>
                 <select
                   value={editProfesionalId}
                   onChange={(e) => setEditProfesionalId(Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                  className="w-full px-3 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                 >
                   {profesionales.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -848,12 +848,12 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Notas</label>
+                <label className="block font-semibold text-[#2D2928] mb-1">Notas</label>
                 <textarea
                   rows={2}
                   value={editNotas}
                   onChange={(e) => setEditNotas(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                  className="w-full px-3 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                 />
               </div>
             </div>
@@ -862,7 +862,7 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
               <button
                 type="button"
                 onClick={() => setModalEditarTurno(null)}
-                className="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
+                className="px-4 py-2 rounded-xl border border-[#F3E6E3] text-[#6E6563] font-semibold text-xs hover:bg-[#FDF9F8]"
               >
                 Cancelar
               </button>
@@ -870,7 +870,7 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
                 type="button"
                 disabled={guardandoEdicion}
                 onClick={ejecutarEditar}
-                className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs"
+                className="px-5 py-2 rounded-xl bg-[#E5988B] hover:bg-[#D68274] text-white font-semibold text-xs"
               >
                 {guardandoEdicion ? 'Guardando...' : 'Guardar Cambios'}
               </button>
@@ -881,67 +881,67 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
 
       {/* MODAL CREAR TURNO MANUAL */}
       {modalCrearManual && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-[#2D2928]/40 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <form
             onSubmit={ejecutarCrearManual}
-            className="bg-white rounded-xl max-w-lg w-full p-6 shadow-xl border border-slate-200 my-8"
+            className="bg-[#FFFFFF] rounded-2xl max-w-lg w-full p-6 shadow-xl border border-[#F3E6E3] my-8"
           >
-            <h3 className="text-base font-bold text-slate-900 mb-1">
+            <h3 className="text-base font-serif font-bold text-[#2D2928] mb-1">
               Nuevo Turno Manual (Presencial / WhatsApp)
             </h3>
-            <p className="text-xs text-slate-500 mb-4">
-              Registra los datos del cliente y el turno directamente en la agenda.
+            <p className="text-xs text-[#6E6563] mb-4">
+              Registra los datos de la clienta y el turno directamente en la agenda.
             </p>
 
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Nombre *</label>
+                <label className="block font-semibold text-[#2D2928] mb-1">Nombre *</label>
                 <input
                   type="text"
                   required
                   value={nuevoManual.nombre}
                   onChange={(e) => setNuevoManual({ ...nuevoManual, nombre: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                  className="w-full px-3 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                 />
               </div>
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Apellido *</label>
+                <label className="block font-semibold text-[#2D2928] mb-1">Apellido *</label>
                 <input
                   type="text"
                   required
                   value={nuevoManual.apellido}
                   onChange={(e) => setNuevoManual({ ...nuevoManual, apellido: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                  className="w-full px-3 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">DNI *</label>
+                <label className="block font-semibold text-[#2D2928] mb-1">DNI *</label>
                 <input
                   type="text"
                   required
                   value={nuevoManual.dni}
                   onChange={(e) => setNuevoManual({ ...nuevoManual, dni: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                  className="w-full px-3 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                 />
               </div>
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Teléfono *</label>
+                <label className="block font-semibold text-[#2D2928] mb-1">Teléfono *</label>
                 <input
                   type="text"
                   required
                   value={nuevoManual.telefono}
                   onChange={(e) => setNuevoManual({ ...nuevoManual, telefono: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                  className="w-full px-3 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                 />
               </div>
 
               <div className="col-span-2">
-                <label className="block font-semibold text-slate-700 mb-1">Servicio *</label>
+                <label className="block font-semibold text-[#2D2928] mb-1">Servicio *</label>
                 <select
                   value={nuevoManual.servicio_id}
                   onChange={(e) => setNuevoManual({ ...nuevoManual, servicio_id: Number(e.target.value) })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                  className="w-full px-3 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                 >
                   {servicios.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -952,11 +952,11 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
               </div>
 
               <div className="col-span-2">
-                <label className="block font-semibold text-slate-700 mb-1">Profesional *</label>
+                <label className="block font-semibold text-[#2D2928] mb-1">Profesional *</label>
                 <select
                   value={nuevoManual.profesional_id}
                   onChange={(e) => setNuevoManual({ ...nuevoManual, profesional_id: Number(e.target.value) })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                  className="w-full px-3 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                 >
                   {profesionales.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -967,32 +967,32 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Fecha *</label>
+                <label className="block font-semibold text-[#2D2928] mb-1">Fecha *</label>
                 <input
                   type="date"
                   required
                   value={nuevoManual.fecha}
                   onChange={(e) => setNuevoManual({ ...nuevoManual, fecha: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                  className="w-full px-3 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                 />
               </div>
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Hora *</label>
+                <label className="block font-semibold text-[#2D2928] mb-1">Hora *</label>
                 <input
                   type="time"
                   required
                   value={nuevoManual.hora}
                   onChange={(e) => setNuevoManual({ ...nuevoManual, hora: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                  className="w-full px-3 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Estado Inicial</label>
+                <label className="block font-semibold text-[#2D2928] mb-1">Estado Inicial</label>
                 <select
                   value={nuevoManual.estado}
                   onChange={(e) => setNuevoManual({ ...nuevoManual, estado: e.target.value as EstadoTurno })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                  className="w-full px-3 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                 >
                   <option value="confirmado">Confirmado</option>
                   <option value="pendiente">Pendiente</option>
@@ -1001,12 +1001,12 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Seña Abonada ($)</label>
+                <label className="block font-semibold text-[#2D2928] mb-1">Seña Abonada ($)</label>
                 <input
                   type="number"
                   value={nuevoManual.sena}
                   onChange={(e) => setNuevoManual({ ...nuevoManual, sena: Number(e.target.value) })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                  className="w-full px-3 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                 />
               </div>
             </div>
@@ -1015,14 +1015,14 @@ export default function TabTurnos({ servicios, profesionales }: Props) {
               <button
                 type="button"
                 onClick={() => setModalCrearManual(false)}
-                className="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
+                className="px-4 py-2 rounded-xl border border-[#F3E6E3] text-[#6E6563] font-semibold text-xs hover:bg-[#FDF9F8]"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={guardandoManual}
-                className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs"
+                className="px-5 py-2 rounded-xl bg-[#E5988B] hover:bg-[#D68274] text-white font-semibold text-xs"
               >
                 {guardandoManual ? 'Guardando...' : 'Crear Turno'}
               </button>

@@ -46,11 +46,11 @@ export default function LandingClient({ serviciosIniciales, profesionalesInicial
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#FDF9F8] text-[#2D2928]">
       <Navbar />
       <main className="flex-1">
         <Hero />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
           <ReservaWizard
             servicios={servicios}
             profesionales={profesionales}

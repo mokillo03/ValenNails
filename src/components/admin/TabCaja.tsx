@@ -174,10 +174,10 @@ export default function TabCaja() {
       {/* Encabezado y Selectores de Período */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">
+          <h2 className="text-xl font-serif font-bold text-[#2D2928]">
             Caja y Finanzas Mensuales
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#6E6563]">
             Control de ingresos por servicios, gastos operativos y balance neto
           </p>
         </div>
@@ -186,7 +186,7 @@ export default function TabCaja() {
           <select
             value={mesSeleccionado}
             onChange={(e) => setMesSeleccionado(Number(e.target.value))}
-            className="text-xs font-semibold px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-slate-900"
+            className="text-xs font-semibold px-3.5 py-2 rounded-xl border border-[#F3E6E3] bg-[#FFFFFF] text-[#2D2928] focus:ring-2 focus:ring-[#E5988B]"
           >
             {MESES.map((nombreMes, idx) => (
               <option key={nombreMes} value={idx}>
@@ -198,7 +198,7 @@ export default function TabCaja() {
           <select
             value={anioSeleccionado}
             onChange={(e) => setAnioSeleccionado(Number(e.target.value))}
-            className="text-xs font-semibold px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-slate-900"
+            className="text-xs font-semibold px-3.5 py-2 rounded-xl border border-[#F3E6E3] bg-[#FFFFFF] text-[#2D2928] focus:ring-2 focus:ring-[#E5988B]"
           >
             {[2024, 2025, 2026, 2027, 2028].map((y) => (
               <option key={y} value={y}>
@@ -210,7 +210,7 @@ export default function TabCaja() {
           <button
             onClick={refrescarMovimientos}
             disabled={cargando}
-            className="p-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700"
+            className="p-2.5 rounded-xl border border-[#F3E6E3] bg-[#FFFFFF] hover:bg-[#FCECE8] text-[#8C4A3E]"
             title="Refrescar"
           >
             <RefreshCwIcon className={`w-4 h-4 ${cargando ? 'animate-spin' : ''}`} />
@@ -218,7 +218,7 @@ export default function TabCaja() {
 
           <button
             onClick={() => setModalNuevoMov(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#E5988B] hover:bg-[#D68274] text-white font-semibold text-xs shadow-2xs transition-colors"
           >
             <PlusIcon className="w-4 h-4" />
             Registrar Movimiento
@@ -228,81 +228,81 @@ export default function TabCaja() {
 
       {/* KPI Cards de Finanzas */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-5 rounded-lg bg-white border border-slate-200 flex items-center justify-between">
+        <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#F3E6E3] shadow-2xs flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 block">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 block">
               Total Ingresos
             </span>
-            <span className="text-2xl font-bold text-slate-900 mt-1 block">
+            <span className="text-2xl font-serif font-bold text-[#2D2928] mt-1 block">
               {formatCurrency(totalIngresos)}
             </span>
-            <span className="text-[11px] text-slate-500 block mt-0.5">
+            <span className="text-[11px] text-[#6E6563] block mt-0.5">
               Turnos completados e ingresos manuales
             </span>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200">
+          <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200">
             <ArrowUpRightIcon className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="p-5 rounded-lg bg-white border border-slate-200 flex items-center justify-between">
+        <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#F3E6E3] shadow-2xs flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-red-700 block">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-red-700 block">
               Total Egresos
             </span>
-            <span className="text-2xl font-bold text-slate-900 mt-1 block">
+            <span className="text-2xl font-serif font-bold text-[#2D2928] mt-1 block">
               {formatCurrency(totalEgresos)}
             </span>
-            <span className="text-[11px] text-slate-500 block mt-0.5">
+            <span className="text-[11px] text-[#6E6563] block mt-0.5">
               Insumos, alquiler y gastos
             </span>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-red-50 text-red-600 flex items-center justify-center border border-red-200">
+          <div className="w-11 h-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center border border-red-200">
             <ArrowDownLeftIcon className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="p-5 rounded-lg bg-slate-900 text-white flex items-center justify-between">
+        <div className="p-5 rounded-2xl bg-[#FCECE8] border border-[#E5988B] text-[#2D2928] shadow-2xs flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#8C4A3E] block">
               Balance Neto ({MESES[mesSeleccionado]})
             </span>
-            <span className={`text-2xl font-bold mt-1 block ${balanceNeto >= 0 ? 'text-white' : 'text-red-400'}`}>
+            <span className={`text-2xl font-serif font-bold mt-1 block ${balanceNeto >= 0 ? 'text-[#2D2928]' : 'text-red-600'}`}>
               {formatCurrency(balanceNeto)}
             </span>
-            <span className="text-[11px] text-slate-400 block mt-0.5">
+            <span className="text-[11px] text-[#8C4A3E] block mt-0.5">
               Resultado neto del mes
             </span>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center border border-slate-700">
+          <div className="w-11 h-11 rounded-xl bg-white/80 text-[#8C4A3E] flex items-center justify-center border border-[#E5988B]/40">
             <DollarSignIcon className="w-5 h-5" />
           </div>
         </div>
       </div>
 
       {/* Desglose por Método de Pago */}
-      <div className="bg-white rounded-lg p-5 border border-slate-200">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+      <div className="bg-[#FFFFFF] rounded-2xl p-5 border border-[#F3E6E3] shadow-2xs">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-[#6E6563] mb-3">
           Desglose de Ingresos por Método de Pago ({MESES[mesSeleccionado]} {anioSeleccionado})
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-          <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
-            <span className="text-slate-500 font-medium block">Efectivo:</span>
-            <span className="text-lg font-bold text-slate-900 mt-0.5 block">
+          <div className="p-4 rounded-xl bg-[#FDF9F8] border border-[#F3E6E3]">
+            <span className="text-[#6E6563] font-medium block">Efectivo:</span>
+            <span className="text-lg font-serif font-bold text-[#2D2928] mt-0.5 block">
               {formatCurrency(totalEfectivo)}
             </span>
           </div>
 
-          <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
-            <span className="text-slate-500 font-medium block">Transferencia / Mercado Pago:</span>
-            <span className="text-lg font-bold text-slate-900 mt-0.5 block">
+          <div className="p-4 rounded-xl bg-[#FDF9F8] border border-[#F3E6E3]">
+            <span className="text-[#6E6563] font-medium block">Transferencia / Mercado Pago:</span>
+            <span className="text-lg font-serif font-bold text-[#2D2928] mt-0.5 block">
               {formatCurrency(totalTransferencia)}
             </span>
           </div>
 
-          <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
-            <span className="text-slate-500 font-medium block">Tarjeta de Débito / Crédito:</span>
-            <span className="text-lg font-bold text-slate-900 mt-0.5 block">
+          <div className="p-4 rounded-xl bg-[#FDF9F8] border border-[#F3E6E3]">
+            <span className="text-[#6E6563] font-medium block">Tarjeta de Débito / Crédito:</span>
+            <span className="text-lg font-serif font-bold text-[#2D2928] mt-0.5 block">
               {formatCurrency(totalTarjeta)}
             </span>
           </div>
@@ -310,27 +310,27 @@ export default function TabCaja() {
       </div>
 
       {/* Tabla Cronológica de Movimientos */}
-      <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
-        <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/50">
-          <h3 className="font-bold text-slate-900 text-sm">
+      <div className="bg-[#FFFFFF] rounded-2xl border border-[#F3E6E3] shadow-2xs overflow-hidden">
+        <div className="p-4 border-b border-[#F3E6E3] flex items-center justify-between bg-[#FDF9F8]">
+          <h3 className="font-serif font-bold text-[#2D2928] text-sm">
             Movimientos de {MESES[mesSeleccionado]} {anioSeleccionado} ({movimientos.length})
           </h3>
         </div>
 
         {cargando ? (
-          <div className="p-10 text-center text-xs text-slate-600 font-medium flex items-center justify-center gap-2">
-            <div className="w-4 h-4 border-2 border-slate-800 border-t-transparent rounded-full animate-spin" />
+          <div className="p-10 text-center text-xs text-[#6E6563] font-medium flex items-center justify-center gap-2">
+            <div className="w-4 h-4 border-2 border-[#E5988B] border-t-transparent rounded-full animate-spin" />
             Cargando registros de caja...
           </div>
         ) : movimientos.length === 0 ? (
-          <div className="p-10 text-center text-slate-500 text-xs">
+          <div className="p-10 text-center text-[#6E6563] text-xs">
             No hay movimientos registrados en este mes.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-slate-50 text-slate-600 uppercase tracking-wider text-[11px] border-b border-slate-200">
+                <tr className="bg-[#FDF9F8] text-[#6E6563] uppercase tracking-wider text-[11px] border-b border-[#F3E6E3]">
                   <th className="py-3 px-4">Fecha</th>
                   <th className="py-3 px-4">Tipo</th>
                   <th className="py-3 px-4">Concepto</th>
@@ -340,39 +340,39 @@ export default function TabCaja() {
                   <th className="py-3 px-4 text-right">Acción</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-[#F3E6E3]">
                 {movimientos.map((mov) => {
                   const esIngreso = mov.tipo === 'ingreso';
 
                   return (
-                    <tr key={mov.id} className="hover:bg-slate-50">
-                      <td className="py-3 px-4 text-slate-700 font-medium">
+                    <tr key={mov.id} className="hover:bg-[#FDF9F8]">
+                      <td className="py-3 px-4 text-[#2D2928] font-medium">
                         {formatShortDate(mov.fecha)}
                       </td>
 
                       <td className="py-3 px-4">
                         <span
-                          className={`inline-block px-2 py-0.5 rounded font-bold uppercase text-[10px] ${
+                          className={`inline-block px-2.5 py-0.5 rounded-full font-bold uppercase text-[10px] ${
                             esIngreso
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : 'bg-red-100 text-red-800'
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              : 'bg-red-50 text-red-700 border border-red-200'
                           }`}
                         >
                           {mov.tipo}
                         </span>
                       </td>
 
-                      <td className="py-3 px-4 font-semibold text-slate-900">
+                      <td className="py-3 px-4 font-semibold text-[#2D2928]">
                         {mov.concepto}
                       </td>
 
-                      <td className="py-3 px-4 uppercase text-[11px] font-medium text-slate-600">
+                      <td className="py-3 px-4 uppercase text-[11px] font-medium text-[#6E6563]">
                         {mov.metodo_pago}
                       </td>
 
-                      <td className="py-3 px-4 text-slate-500 text-[11px]">
+                      <td className="py-3 px-4 text-[#6E6563] text-[11px]">
                         {mov.turno_id ? (
-                          <span className="text-slate-800 font-semibold">Turno #{mov.turno_id}</span>
+                          <span className="text-[#8C4A3E] font-semibold">Turno #{mov.turno_id}</span>
                         ) : (
                           <span>Manual</span>
                         )}
@@ -389,7 +389,7 @@ export default function TabCaja() {
                       <td className="py-3 px-4 text-right">
                         <button
                           onClick={() => handleEliminarMovimiento(mov.id)}
-                          className="p-1 rounded hover:bg-red-50 text-slate-400 hover:text-red-600 transition-colors"
+                          className="p-1.5 rounded-lg hover:bg-red-50 text-[#6E6563] hover:text-red-600 transition-colors"
                           title="Eliminar movimiento"
                         >
                           <TrashIcon className="w-3.5 h-3.5" />
@@ -406,29 +406,29 @@ export default function TabCaja() {
 
       {/* MODAL REGISTRAR MOVIMIENTO MANUAL */}
       {modalNuevoMov && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#2D2928]/40 backdrop-blur-xs flex items-center justify-center p-4">
           <form
             onSubmit={handleCrearMovimiento}
-            className="bg-white rounded-xl max-w-md w-full p-6 shadow-xl border border-slate-200"
+            className="bg-[#FFFFFF] rounded-2xl max-w-md w-full p-6 shadow-xl border border-[#F3E6E3]"
           >
-            <h3 className="text-base font-bold text-slate-900 mb-1">
+            <h3 className="text-base font-serif font-bold text-[#2D2928] mb-1">
               Registrar Movimiento Manual en Caja
             </h3>
-            <p className="text-xs text-slate-500 mb-4">
+            <p className="text-xs text-[#6E6563] mb-4">
               Ingresa los detalles del egreso o ingreso extra del salón.
             </p>
 
             <div className="space-y-3.5 text-xs">
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Tipo de Movimiento</label>
+                <label className="block font-semibold text-[#2D2928] mb-1">Tipo de Movimiento</label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setNuevoMov({ ...nuevoMov, tipo: 'egreso' })}
-                    className={`py-2 rounded-lg font-semibold border transition-all ${
+                    className={`py-2 rounded-xl font-semibold border transition-all ${
                       nuevoMov.tipo === 'egreso'
                         ? 'bg-red-600 text-white border-red-600'
-                        : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                        : 'bg-[#FDF9F8] text-[#6E6563] border-[#F3E6E3] hover:bg-[#FCECE8]'
                     }`}
                   >
                     Egreso (Gasto)
@@ -436,10 +436,10 @@ export default function TabCaja() {
                   <button
                     type="button"
                     onClick={() => setNuevoMov({ ...nuevoMov, tipo: 'ingreso' })}
-                    className={`py-2 rounded-lg font-semibold border transition-all ${
+                    className={`py-2 rounded-xl font-semibold border transition-all ${
                       nuevoMov.tipo === 'ingreso'
                         ? 'bg-emerald-600 text-white border-emerald-600'
-                        : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                        : 'bg-[#FDF9F8] text-[#6E6563] border-[#F3E6E3] hover:bg-[#FCECE8]'
                     }`}
                   >
                     Ingreso (Extra)
@@ -448,7 +448,7 @@ export default function TabCaja() {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">
+                <label className="block font-semibold text-[#2D2928] mb-1">
                   Concepto / Detalle *
                 </label>
                 <input
@@ -457,25 +457,25 @@ export default function TabCaja() {
                   placeholder="Ej. Compra de insumos / esmaltes"
                   value={nuevoMov.concepto}
                   onChange={(e) => setNuevoMov({ ...nuevoMov, concepto: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                  className="w-full px-3.5 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Monto ($ ARS) *</label>
+                  <label className="block font-semibold text-[#2D2928] mb-1">Monto ($ ARS) *</label>
                   <input
                     type="number"
                     min="1"
                     required
                     value={nuevoMov.monto || ''}
                     onChange={(e) => setNuevoMov({ ...nuevoMov, monto: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold text-slate-900"
+                    className="w-full px-3.5 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] font-bold text-[#2D2928]"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Método de Pago</label>
+                  <label className="block font-semibold text-[#2D2928] mb-1">Método de Pago</label>
                   <select
                     value={nuevoMov.metodo_pago}
                     onChange={(e) =>
@@ -484,7 +484,7 @@ export default function TabCaja() {
                         metodo_pago: e.target.value as 'efectivo' | 'transferencia' | 'tarjeta',
                       })
                     }
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 font-medium text-slate-900"
+                    className="w-full px-3.5 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] font-medium text-[#2D2928]"
                   >
                     <option value="efectivo">Efectivo</option>
                     <option value="transferencia">Transferencia / MP</option>
@@ -494,13 +494,13 @@ export default function TabCaja() {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Fecha</label>
+                <label className="block font-semibold text-[#2D2928] mb-1">Fecha</label>
                 <input
                   type="date"
                   required
                   value={nuevoMov.fecha}
                   onChange={(e) => setNuevoMov({ ...nuevoMov, fecha: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 font-medium text-slate-900"
+                  className="w-full px-3.5 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] font-medium text-[#2D2928]"
                 />
               </div>
             </div>
@@ -509,14 +509,14 @@ export default function TabCaja() {
               <button
                 type="button"
                 onClick={() => setModalNuevoMov(false)}
-                className="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
+                className="px-4 py-2 rounded-xl border border-[#F3E6E3] text-[#6E6563] font-semibold text-xs hover:bg-[#FDF9F8]"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={guardandoMov}
-                className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs"
+                className="px-5 py-2 rounded-xl bg-[#E5988B] hover:bg-[#D68274] text-white font-semibold text-xs"
               >
                 {guardandoMov ? 'Guardando...' : 'Guardar Movimiento'}
               </button>

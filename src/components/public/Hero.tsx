@@ -1,55 +1,60 @@
 import React from 'react';
-import Link from 'next/link';
-import { ClockIcon, PhoneIcon, LockIcon } from '@/components/icons';
+import { ClockIcon, PhoneIcon, SparklesIcon, CalendarIcon } from '@/components/icons';
 import { STUDIO_CONFIG } from '@/lib/constants';
 
 export default function Hero() {
   return (
-    <div className="bg-white border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
-                Portal de Reservas Online
-              </span>
-              <span className="text-xs text-slate-500">
-                • {STUDIO_CONFIG.address}
-              </span>
+    <div className="bg-[#FFFFFF] border-b border-[#F3E6E3]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          
+          {/* Identidad y bienvenida acogedora */}
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FCECE8] text-[#8C4A3E] border border-[#E5988B]/40 mb-3">
+              <SparklesIcon className="w-3.5 h-3.5 text-[#8C4A3E]" />
+              <span>Bienvenida a {STUDIO_CONFIG.name}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-              {STUDIO_CONFIG.name} — Gestión de Turnos y Servicios
+            <h1 className="text-2xl sm:text-4xl font-serif font-bold text-[#2D2928] tracking-tight leading-tight">
+              Cuidado profesional y diseño exclusivo para tus uñas
             </h1>
-            <p className="text-sm text-slate-600 mt-1 max-w-2xl">
-              Selecciona un servicio, elige profesional y horario disponible para registrar tu turno en el sistema.
+            <p className="text-sm sm:text-base text-[#6E6563] mt-2 leading-relaxed">
+              Reserva tu turno online de forma rápida y sencilla. Elige tu tratamiento favorito, selecciona a tu profesional y consulta los horarios disponibles en tiempo real.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-xs">
-            <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">
-              <ClockIcon className="w-4 h-4 text-slate-500" />
+          {/* Tarjetas informativas con bordes suaves #F3E6E3 */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 gap-3 text-xs shrink-0">
+            <div className="flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-[#FDF9F8] border border-[#F3E6E3]">
+              <div className="w-9 h-9 rounded-xl bg-[#FCECE8] text-[#8C4A3E] flex items-center justify-center shrink-0">
+                <ClockIcon className="w-4 h-4" />
+              </div>
               <div>
-                <span className="font-semibold block text-slate-900">Lun a Sáb</span>
-                <span className="text-slate-500">09:00 a 20:00 hs</span>
+                <span className="font-bold block text-[#2D2928]">Horarios</span>
+                <span className="text-[#6E6563]">Lun a Sáb • 09 a 20 hs</span>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">
-              <PhoneIcon className="w-4 h-4 text-slate-500" />
+            <div className="flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-[#FDF9F8] border border-[#F3E6E3]">
+              <div className="w-9 h-9 rounded-xl bg-[#FCECE8] text-[#8C4A3E] flex items-center justify-center shrink-0">
+                <PhoneIcon className="w-4 h-4" />
+              </div>
               <div>
-                <span className="font-semibold block text-slate-900">Contacto</span>
-                <span className="text-slate-500">{STUDIO_CONFIG.phone}</span>
+                <span className="font-bold block text-[#2D2928]">WhatsApp</span>
+                <span className="text-[#6E6563]">{STUDIO_CONFIG.phone}</span>
               </div>
             </div>
 
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold transition-colors"
-            >
-              <LockIcon className="w-3.5 h-3.5" />
-              Panel de Gestión
-            </Link>
+            <div className="flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-[#FDF9F8] border border-[#F3E6E3]">
+              <div className="w-9 h-9 rounded-xl bg-[#FCECE8] text-[#8C4A3E] flex items-center justify-center shrink-0">
+                <CalendarIcon className="w-4 h-4" />
+              </div>
+              <div>
+                <span className="font-bold block text-[#2D2928]">Ubicación</span>
+                <span className="text-[#6E6563]">{STUDIO_CONFIG.address}</span>
+              </div>
+            </div>
           </div>
+
         </div>
       </div>
     </div>

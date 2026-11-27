@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ValenNails - Sistema de Gestión y Reserva de Turnos",
-  description: "Sistema web de gestión, catálogo de servicios y reserva de turnos para ValenNails.",
+  title: "Vaalen Nails — Salón de Uñas | Reserva de Turnos",
+  description: "Sistema de reserva de turnos online y catálogo de servicios de manicuría en Vaalen Nails.",
 };
 
 export default function RootLayout({
@@ -12,8 +12,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" className="h-full antialiased">
-      <body className="min-h-full flex flex-col font-sans bg-slate-50 text-slate-900">
+    <html lang="es" className="h-full antialiased scroll-smooth">
+      <body className="min-h-full flex flex-col font-sans bg-[#FDF9F8] text-[#2D2928] selection:bg-[#FCECE8] selection:text-[#8C4A3E]">
         {children}
       </body>
     </html>

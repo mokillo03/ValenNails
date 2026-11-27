@@ -203,67 +203,69 @@ export default function TabProfesionales({
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-xl font-bold text-slate-900">
+            <h2 className="text-xl font-serif font-bold text-[#2D2928]">
               Equipo de Profesionales
             </h2>
-            <p className="text-xs text-slate-500">
-              Personal habilitado para atención de turnos
+            <p className="text-xs text-[#6E6563]">
+              Personal habilitado para atención de turnos en Vaalen Nails
             </p>
           </div>
 
           <button
             onClick={abrirCrearProf}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#E5988B] hover:bg-[#D68274] text-white font-semibold text-xs shadow-2xs transition-colors"
           >
             <PlusIcon className="w-4 h-4" />
             Agregar Profesional
           </button>
         </div>
 
-        <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
+        <div className="bg-[#FFFFFF] rounded-2xl border border-[#F3E6E3] shadow-2xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-slate-50 text-slate-600 uppercase tracking-wider text-[11px] border-b border-slate-200">
-                  <th className="py-3 px-4">Profesional</th>
-                  <th className="py-3 px-4">Especialidad</th>
-                  <th className="py-3 px-4">DNI</th>
-                  <th className="py-3 px-4">Teléfono</th>
-                  <th className="py-3 px-4">Estado</th>
-                  <th className="py-3 px-4 text-right">Acciones</th>
+                <tr className="bg-[#FDF9F8] text-[#6E6563] uppercase tracking-wider text-[11px] border-b border-[#F3E6E3]">
+                  <th className="py-3.5 px-4">Profesional</th>
+                  <th className="py-3.5 px-4">Especialidad</th>
+                  <th className="py-3.5 px-4">DNI</th>
+                  <th className="py-3.5 px-4">Teléfono</th>
+                  <th className="py-3.5 px-4">Estado</th>
+                  <th className="py-3.5 px-4 text-right">Acciones</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-[#F3E6E3]">
                 {profesionales.map((p) => (
-                  <tr key={p.id} className={`hover:bg-slate-50 ${!p.activo ? 'opacity-60' : ''}`}>
-                    <td className="py-3 px-4 font-bold text-slate-900">
+                  <tr key={p.id} className={`hover:bg-[#FDF9F8] ${!p.activo ? 'opacity-60' : ''}`}>
+                    <td className="py-3 px-4 font-serif font-bold text-[#2D2928] text-sm">
                       {p.nombre} {p.apellido}
                     </td>
-                    <td className="py-3 px-4 text-slate-600">
-                      {p.especialidad || 'General'}
+                    <td className="py-3 px-4">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FCECE8] text-[#8C4A3E] border border-[#E5988B]/40 font-semibold text-[11px]">
+                        {p.especialidad || 'Manicuría Integral'}
+                      </span>
                     </td>
-                    <td className="py-3 px-4 font-mono text-slate-700">
+                    <td className="py-3 px-4 font-mono text-[#6E6563]">
                       {p.dni}
                     </td>
-                    <td className="py-3 px-4 text-slate-700">
+                    <td className="py-3 px-4 text-[#2D2928]">
                       {p.telefono}
                     </td>
                     <td className="py-3 px-4">
                       <button
                         onClick={() => toggleActivoProf(p)}
-                        className={`px-2.5 py-0.5 rounded text-[10px] font-bold uppercase border ${
+                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase border ${
                           p.activo
                             ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                            : 'bg-slate-100 text-slate-600 border-slate-200'
+                            : 'bg-stone-100 text-stone-500 border-stone-200'
                         }`}
                       >
-                        {p.activo ? 'Activo' : 'Inactivo'}
+                        {p.activo ? 'Activa' : 'Inactiva'}
                       </button>
                     </td>
                     <td className="py-3 px-4 text-right">
                       <button
                         onClick={() => abrirEditarProf(p)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold text-xs"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#F3E6E3] hover:bg-[#FCECE8] text-[#8C4A3E] font-semibold text-xs transition-colors"
                       >
                         <EditIcon className="w-3.5 h-3.5" />
                         Editar
@@ -278,32 +280,32 @@ export default function TabProfesionales({
       </div>
 
       {/* SECCIÓN 2: HORARIOS FIJOS DEL SALÓN */}
-      <div className="bg-white rounded-lg p-6 border border-slate-200 space-y-5">
+      <div className="bg-[#FFFFFF] rounded-2xl p-6 border border-[#F3E6E3] shadow-2xs space-y-5">
         <div>
-          <h3 className="text-base font-bold text-slate-900">
+          <h3 className="text-base font-serif font-bold text-[#2D2928]">
             Horarios Fijos de Atención
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Configuración de bloques horarios disponibles para reservas en el sistema.
+          <p className="text-xs text-[#6E6563] mt-0.5">
+            Configuración de bloques horarios disponibles para reservas en la web.
           </p>
         </div>
 
         <form onSubmit={handleCrearHorario} className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
-            <label className="text-xs font-semibold text-slate-700">Nuevo Horario:</label>
+            <label className="text-xs font-semibold text-[#2D2928]">Nuevo Horario:</label>
             <input
               type="time"
               required
               value={nuevaHora}
               onChange={(e) => setNuevaHora(e.target.value)}
-              className="px-3 py-1.5 text-xs font-semibold rounded-md border border-slate-300 bg-white text-slate-900"
+              className="px-3 py-2 text-xs font-semibold rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
             />
           </div>
 
           <button
             type="submit"
             disabled={guardandoHora}
-            className="px-4 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition-colors flex items-center gap-1.5"
+            className="px-4 py-2 rounded-xl bg-[#E5988B] hover:bg-[#D68274] text-white font-semibold text-xs shadow-2xs transition-colors flex items-center gap-1.5"
           >
             <PlusIcon className="w-3.5 h-3.5" />
             {guardandoHora ? 'Guardando...' : 'Agregar Horario'}
@@ -311,9 +313,9 @@ export default function TabProfesionales({
         </form>
 
         {cargandoHorarios ? (
-          <div className="p-4 text-xs text-slate-500">Cargando horarios configurados...</div>
+          <div className="p-4 text-xs text-[#6E6563]">Cargando horarios configurados...</div>
         ) : horariosFijos.length === 0 ? (
-          <div className="p-4 text-xs text-slate-400">No hay horarios fijos registrados aún.</div>
+          <div className="p-4 text-xs text-[#6E6563]">No hay horarios fijos registrados aún.</div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
             {horariosFijos.map((h) => {
@@ -322,20 +324,20 @@ export default function TabProfesionales({
               return (
                 <div
                   key={h.id}
-                  className={`p-3 rounded-lg border flex flex-col justify-between ${
+                  className={`p-3 rounded-xl border flex flex-col justify-between ${
                     h.activo
-                      ? 'bg-slate-50 border-slate-200'
-                      : 'bg-slate-100/50 border-slate-200 opacity-50'
+                      ? 'bg-[#FDF9F8] border-[#F3E6E3]'
+                      : 'bg-stone-50 border-stone-200 opacity-50'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-bold text-sm text-slate-900">
+                    <span className="font-serif font-bold text-sm text-[#2D2928]">
                       {horaDisplay} hs
                     </span>
                     <button
                       type="button"
                       onClick={() => handleEliminarHorario(h.id)}
-                      className="text-slate-400 hover:text-red-600 p-0.5"
+                      className="text-[#6E6563] hover:text-red-600 p-0.5"
                       title="Eliminar este horario"
                     >
                       <TrashIcon className="w-3.5 h-3.5" />
@@ -345,10 +347,10 @@ export default function TabProfesionales({
                   <button
                     type="button"
                     onClick={() => toggleActivoHorario(h)}
-                    className={`w-full py-1 rounded text-[10px] font-bold uppercase border ${
+                    className={`w-full py-1 rounded-lg text-[10px] font-bold uppercase border ${
                       h.activo
-                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                        : 'bg-slate-200 text-slate-600 border-slate-300'
+                        ? 'bg-[#FCECE8] text-[#8C4A3E] border-[#E5988B]/50'
+                        : 'bg-stone-200 text-stone-600 border-stone-300'
                     }`}
                   >
                     {h.activo ? 'Activo' : 'Pausado'}
@@ -362,72 +364,72 @@ export default function TabProfesionales({
 
       {/* MODAL CREAR / EDITAR PROFESIONAL */}
       {modalProfAbierto && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#2D2928]/40 backdrop-blur-xs flex items-center justify-center p-4">
           <form
             onSubmit={handleSubmitProf}
-            className="bg-white rounded-xl max-w-md w-full p-6 shadow-xl border border-slate-200"
+            className="bg-[#FFFFFF] rounded-2xl max-w-md w-full p-6 shadow-xl border border-[#F3E6E3]"
           >
-            <h3 className="text-base font-bold text-slate-900 mb-1">
+            <h3 className="text-base font-serif font-bold text-[#2D2928] mb-1">
               {profEditando ? 'Editar Profesional' : 'Agregar Profesional'}
             </h3>
-            <p className="text-xs text-slate-500 mb-4">
-              Datos personales y especialidad del profesional.
+            <p className="text-xs text-[#6E6563] mb-4">
+              Datos personales y especialidad de la profesional.
             </p>
 
             <div className="space-y-3.5 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Nombre *</label>
+                  <label className="block font-semibold text-[#2D2928] mb-1">Nombre *</label>
                   <input
                     type="text"
                     required
                     value={formProf.nombre}
                     onChange={(e) => setFormProf({ ...formProf, nombre: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                    className="w-full px-3.5 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Apellido *</label>
+                  <label className="block font-semibold text-[#2D2928] mb-1">Apellido *</label>
                   <input
                     type="text"
                     required
                     value={formProf.apellido}
                     onChange={(e) => setFormProf({ ...formProf, apellido: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                    className="w-full px-3.5 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Especialidad</label>
+                <label className="block font-semibold text-[#2D2928] mb-1">Especialidad</label>
                 <input
                   type="text"
                   placeholder="Ej. Kapping Gel, Nail Art..."
                   value={formProf.especialidad}
                   onChange={(e) => setFormProf({ ...formProf, especialidad: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                  className="w-full px-3.5 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">DNI *</label>
+                  <label className="block font-semibold text-[#2D2928] mb-1">DNI *</label>
                   <input
                     type="text"
                     required
                     value={formProf.dni}
                     onChange={(e) => setFormProf({ ...formProf, dni: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                    className="w-full px-3.5 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Teléfono *</label>
+                  <label className="block font-semibold text-[#2D2928] mb-1">Teléfono *</label>
                   <input
                     type="text"
                     required
                     value={formProf.telefono}
                     onChange={(e) => setFormProf({ ...formProf, telefono: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900"
+                    className="w-full px-3.5 py-2 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928]"
                   />
                 </div>
               </div>
@@ -438,10 +440,10 @@ export default function TabProfesionales({
                   id="profActivo"
                   checked={formProf.activo}
                   onChange={(e) => setFormProf({ ...formProf, activo: e.target.checked })}
-                  className="w-4 h-4 accent-slate-900 rounded"
+                  className="w-4 h-4 accent-[#E5988B] rounded"
                 />
-                <label htmlFor="profActivo" className="font-semibold text-slate-700 text-xs">
-                  Profesional activo (habilitado para turnos)
+                <label htmlFor="profActivo" className="font-semibold text-[#2D2928] text-xs">
+                  Profesional activa (habilitada para turnos)
                 </label>
               </div>
             </div>
@@ -450,14 +452,14 @@ export default function TabProfesionales({
               <button
                 type="button"
                 onClick={() => setModalProfAbierto(false)}
-                className="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
+                className="px-4 py-2 rounded-xl border border-[#F3E6E3] text-[#6E6563] font-semibold text-xs hover:bg-[#FDF9F8]"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={guardandoProf}
-                className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs"
+                className="px-5 py-2 rounded-xl bg-[#E5988B] hover:bg-[#D68274] text-white font-semibold text-xs"
               >
                 {guardandoProf ? 'Guardando...' : 'Guardar'}
               </button>

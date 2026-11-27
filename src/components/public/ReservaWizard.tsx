@@ -198,7 +198,7 @@ export default function ReservaWizard({
     if (!turnoCreado) return '#';
     const servName = servicioActual?.nombre || 'Servicio';
     const clientName = `${cliente.nombre} ${cliente.apellido}`;
-    const mensaje = `¡Hola ${STUDIO_CONFIG.name}! Acabo de solicitar un turno en el sistema:
+    const mensaje = `¡Hola ${STUDIO_CONFIG.name}! Acabo de solicitar un turno en la web:
 • Turno ID: #${turnoCreado.id}
 • Servicio: ${servName}
 • Fecha: ${formatLongDate(turnoCreado.fecha_hora)}
@@ -212,27 +212,29 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
   };
 
   return (
-    <section id="reservar" className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+    <section id="reservar" className="bg-[#FFFFFF] rounded-2xl border border-[#F3E6E3] shadow-xs overflow-hidden">
       {/* Cabecera del Módulo de Reservas */}
-      <div className="p-5 sm:p-6 border-b border-slate-200 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-6 sm:p-8 border-b border-[#F3E6E3] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <CalendarIcon className="w-5 h-5 text-slate-700" />
-            Solicitud y Reserva de Turnos
+          <span className="inline-block px-3 py-0.5 rounded-full text-[11px] font-semibold bg-[#FCECE8] text-[#8C4A3E] mb-1.5">
+            Turnos Online
+          </span>
+          <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#2D2928] flex items-center gap-2">
+            Reserva tu Turno
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Completa los 4 pasos para registrar un turno en la agenda del estudio
+          <p className="text-xs sm:text-sm text-[#6E6563] mt-0.5">
+            Completa los 4 pasos para agendar tu cita en {STUDIO_CONFIG.name}
           </p>
         </div>
 
-        {/* Barra de pasos sobria */}
+        {/* Barra de pasos */}
         {paso < 5 && (
-          <div className="flex items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
             {[
               { num: 1, label: '1. Servicio' },
               { num: 2, label: '2. Profesional' },
               { num: 3, label: '3. Fecha y Hora' },
-              { num: 4, label: '4. Cliente' },
+              { num: 4, label: '4. Tus Datos' },
             ].map((step) => {
               const isCompleted = paso > step.num;
               const isCurrent = paso === step.num;
@@ -240,12 +242,12 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
               return (
                 <div
                   key={step.num}
-                  className={`px-3 py-1.5 rounded-md font-semibold border transition-colors ${
+                  className={`px-3.5 py-2 rounded-xl font-semibold border transition-colors ${
                     isCurrent
-                      ? 'bg-slate-900 text-white border-slate-900'
+                      ? 'bg-[#E5988B] text-white border-[#E5988B] shadow-2xs'
                       : isCompleted
-                      ? 'bg-slate-100 text-slate-700 border-slate-300'
-                      : 'bg-white text-slate-400 border-slate-200'
+                      ? 'bg-[#FCECE8] text-[#8C4A3E] border-[#E5988B]/50'
+                      : 'bg-[#FDF9F8] text-[#6E6563] border-[#F3E6E3]'
                   }`}
                 >
                   {step.label}
@@ -260,17 +262,17 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
       <div>
         {/* PASO 1: SELECCIÓN DE SERVICIO */}
         {paso === 1 && (
-          <div className="p-5 sm:p-6">
-            <div className="mb-4">
-              <h3 className="text-sm font-bold text-slate-900">
-                Paso 1: Selecciona el servicio a realizar
+          <div className="p-6 sm:p-8">
+            <div className="mb-5">
+              <h3 className="text-base font-serif font-bold text-[#2D2928]">
+                Paso 1: Selecciona el servicio que deseas realizarte
               </h3>
-              <p className="text-xs text-slate-500">
-                Haz clic sobre un servicio de la lista para continuar.
+              <p className="text-xs text-[#6E6563] mt-0.5">
+                Elige uno de nuestros tratamientos activos para continuar.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {servicios
                 .filter((s) => s.activo)
                 .map((servicio) => {
@@ -279,37 +281,37 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
                     <div
                       key={servicio.id}
                       onClick={() => setServicioId(servicio.id)}
-                      className={`cursor-pointer rounded-lg p-4 border transition-all flex flex-col justify-between ${
+                      className={`cursor-pointer rounded-2xl p-4 border transition-all flex flex-col justify-between ${
                         isSelected
-                          ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900'
-                          : 'border-slate-200 hover:border-slate-400 bg-white'
+                          ? 'bg-[#FCECE8] border-[#E5988B] ring-1 ring-[#E5988B] text-[#8C4A3E]'
+                          : 'bg-[#FFFFFF] border-[#F3E6E3] hover:border-[#E5988B]/60 hover:bg-[#FDF9F8]'
                       }`}
                     >
                       <div>
-                        <div className="flex items-start justify-between gap-2 mb-1">
-                          <span className="font-bold text-slate-900 text-sm">
+                        <div className="flex items-start justify-between gap-2 mb-1.5">
+                          <span className="font-serif font-bold text-[#2D2928] text-sm sm:text-base">
                             {servicio.nombre}
                           </span>
-                          <span className="font-bold text-slate-900 text-sm shrink-0">
+                          <span className="font-bold text-[#8C4A3E] text-sm shrink-0">
                             {formatCurrency(servicio.precio)}
                           </span>
                         </div>
-                        <p className="text-slate-500 text-xs line-clamp-2 mb-3">
+                        <p className="text-[#6E6563] text-xs line-clamp-2 mb-3 leading-relaxed">
                           {servicio.descripcion}
                         </p>
                       </div>
 
-                      <div className="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
-                        <span className="flex items-center gap-1">
-                          <ClockIcon className="w-3.5 h-3.5 text-slate-400" />
+                      <div className="flex items-center justify-between text-xs pt-2.5 border-t border-[#F3E6E3]">
+                        <span className="flex items-center gap-1 text-[#6E6563]">
+                          <ClockIcon className="w-3.5 h-3.5 text-[#E5988B]" />
                           {servicio.duracion || 60} min
                         </span>
                         <span
-                          className={`text-xs font-semibold ${
-                            isSelected ? 'text-slate-900' : 'text-slate-400'
+                          className={`text-xs font-bold ${
+                            isSelected ? 'text-[#8C4A3E]' : 'text-[#6E6563]'
                           }`}
                         >
-                          {isSelected ? 'Seleccionado' : 'Elegir'}
+                          {isSelected ? '✓ Seleccionado' : 'Seleccionar'}
                         </span>
                       </div>
                     </div>
@@ -317,14 +319,14 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
                 })}
             </div>
 
-            <div className="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+            <div className="mt-8 pt-5 border-t border-[#F3E6E3] flex justify-end">
               <button
                 type="button"
                 disabled={!servicioId}
                 onClick={handleNextStep}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E5988B] hover:bg-[#D68274] disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold shadow-2xs transition-colors"
               >
-                Siguiente: Profesional
+                Continuar con Profesional
                 <ChevronRightIcon className="w-4 h-4" />
               </button>
             </div>
@@ -333,17 +335,17 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
 
         {/* PASO 2: SELECCIÓN DE PROFESIONAL */}
         {paso === 2 && (
-          <div className="p-5 sm:p-6">
-            <div className="mb-4">
-              <h3 className="text-sm font-bold text-slate-900">
-                Paso 2: Selecciona profesional
+          <div className="p-6 sm:p-8">
+            <div className="mb-5">
+              <h3 className="text-base font-serif font-bold text-[#2D2928]">
+                Paso 2: Elige a tu profesional
               </h3>
-              <p className="text-xs text-slate-500">
-                Servicio elegido: <strong className="text-slate-800">{servicioActual?.nombre}</strong> ({formatCurrency(servicioActual?.precio)})
+              <p className="text-xs text-[#6E6563] mt-0.5">
+                Servicio elegido: <strong className="text-[#2D2928]">{servicioActual?.nombre}</strong> ({formatCurrency(servicioActual?.precio)})
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {profesionales
                 .filter((p) => p.activo)
                 .map((prof) => {
@@ -352,37 +354,37 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
                     <div
                       key={prof.id}
                       onClick={() => setProfesionalId(prof.id)}
-                      className={`cursor-pointer rounded-lg p-4 border transition-all flex items-center gap-3.5 ${
+                      className={`cursor-pointer rounded-2xl p-4 border transition-all flex items-center gap-3.5 ${
                         isSelected
-                          ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900'
-                          : 'border-slate-200 hover:border-slate-400 bg-white'
+                          ? 'bg-[#FCECE8] border-[#E5988B] ring-1 ring-[#E5988B]'
+                          : 'bg-[#FFFFFF] border-[#F3E6E3] hover:border-[#E5988B]/60 hover:bg-[#FDF9F8]'
                       }`}
                     >
-                      <div className="w-10 h-10 rounded-md bg-slate-200 flex items-center justify-center text-slate-700 font-bold text-sm shrink-0">
+                      <div className="w-11 h-11 rounded-xl bg-[#FCECE8] border border-[#E5988B]/40 flex items-center justify-center text-[#8C4A3E] font-serif font-bold text-sm shrink-0">
                         {prof.nombre.charAt(0)}
                         {prof.apellido.charAt(0)}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="font-bold text-slate-900 text-sm truncate">
+                        <p className="font-serif font-bold text-[#2D2928] text-sm sm:text-base truncate">
                           {prof.nombre} {prof.apellido}
                         </p>
-                        <p className="text-xs text-slate-500 truncate">
+                        <p className="text-xs text-[#8C4A3E] font-medium truncate">
                           {prof.especialidad || 'Manicuría Integral'}
                         </p>
                       </div>
                       {isSelected && (
-                        <span className="text-xs font-bold text-slate-900">✓</span>
+                        <span className="text-sm font-bold text-[#8C4A3E]">✓</span>
                       )}
                     </div>
                   );
                 })}
             </div>
 
-            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div className="mt-8 pt-5 border-t border-[#F3E6E3] flex items-center justify-between">
               <button
                 type="button"
                 onClick={handlePrevStep}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928] hover:bg-[#FCECE8] text-xs font-semibold transition-colors"
               >
                 <ChevronLeftIcon className="w-4 h-4" />
                 Anterior
@@ -391,7 +393,7 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
                 type="button"
                 disabled={!profesionalId}
                 onClick={handleNextStep}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E5988B] hover:bg-[#D68274] disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold shadow-2xs transition-colors"
               >
                 Siguiente: Fecha y Hora
                 <ChevronRightIcon className="w-4 h-4" />
@@ -402,20 +404,20 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
 
         {/* PASO 3: SELECCIÓN DE FECHA Y HORARIO */}
         {paso === 3 && (
-          <div className="p-5 sm:p-6">
-            <div className="mb-4">
-              <h3 className="text-sm font-bold text-slate-900">
+          <div className="p-6 sm:p-8">
+            <div className="mb-5">
+              <h3 className="text-base font-serif font-bold text-[#2D2928]">
                 Paso 3: Selecciona fecha y horario disponible
               </h3>
-              <p className="text-xs text-slate-500">
-                Agenda de <strong className="text-slate-800">{profesionalActual?.nombre} {profesionalActual?.apellido}</strong>
+              <p className="text-xs text-[#6E6563] mt-0.5">
+                Agenda de <strong className="text-[#2D2928]">{profesionalActual?.nombre} {profesionalActual?.apellido}</strong>
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
               {/* Fecha */}
               <div className="md:col-span-4">
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <label className="block text-xs font-semibold text-[#2D2928] mb-1.5">
                   Fecha del Turno:
                 </label>
                 <input
@@ -423,43 +425,43 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
                   min={fecha}
                   value={fecha}
                   onChange={(e) => setFecha(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 text-sm text-slate-900 bg-white"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#F3E6E3] focus:outline-none focus:ring-2 focus:ring-[#E5988B] text-sm text-[#2D2928] bg-[#FDF9F8]"
                 />
               </div>
 
               {/* Horarios */}
               <div className="md:col-span-8">
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                  Horarios para el {fecha}:
+                <label className="block text-xs font-semibold text-[#2D2928] mb-1.5">
+                  Horarios Disponibles ({fecha}):
                 </label>
 
                 {cargandoHorarios ? (
-                  <div className="p-6 text-center bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-center gap-2.5">
-                    <div className="w-4 h-4 border-2 border-slate-700 border-t-transparent rounded-full animate-spin" />
-                    <span className="text-xs text-slate-600 font-medium">
+                  <div className="p-6 text-center bg-[#FDF9F8] rounded-2xl border border-[#F3E6E3] flex items-center justify-center gap-2.5">
+                    <div className="w-4 h-4 border-2 border-[#E5988B] border-t-transparent rounded-full animate-spin" />
+                    <span className="text-xs text-[#6E6563] font-medium">
                       Consultando horarios disponibles...
                     </span>
                   </div>
                 ) : errorHorarios ? (
-                  <div className="p-3.5 bg-amber-50 border border-amber-200 text-amber-800 text-xs rounded-lg flex items-center gap-2">
-                    <AlertCircleIcon className="w-4 h-4 shrink-0 text-amber-600" />
+                  <div className="p-3.5 bg-[#FCECE8] border border-[#E5988B] text-[#8C4A3E] text-xs rounded-xl flex items-center gap-2">
+                    <AlertCircleIcon className="w-4 h-4 shrink-0 text-[#8C4A3E]" />
                     <span>{errorHorarios}</span>
                   </div>
                 ) : horariosDisponibles.length === 0 ? (
-                  <div className="p-6 text-center bg-slate-50 rounded-lg border border-dashed border-slate-300">
-                    <p className="text-xs text-slate-500">
-                      No hay horarios fijos activos configurados para esta fecha.
+                  <div className="p-6 text-center bg-[#FDF9F8] rounded-2xl border border-dashed border-[#F3E6E3]">
+                    <p className="text-xs text-[#6E6563]">
+                      No hay horarios configurados para esta fecha.
                     </p>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
+                  <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5">
                     {horariosDisponibles.map((item) => {
                       const isSelected = hora === item.hora;
                       if (!item.disponible) {
                         return (
                           <div
                             key={item.id}
-                            className="p-2.5 rounded-lg border border-slate-200 bg-slate-100 text-slate-400 text-center text-xs font-medium cursor-not-allowed"
+                            className="p-2.5 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#6E6563]/40 text-center text-xs font-medium cursor-not-allowed"
                             title="Horario ocupado"
                           >
                             <span className="line-through block">{item.hora} hs</span>
@@ -473,10 +475,10 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
                           key={item.id}
                           type="button"
                           onClick={() => setHora(item.hora)}
-                          className={`p-2.5 rounded-lg border text-xs font-semibold transition-all text-center ${
+                          className={`p-2.5 rounded-xl border text-xs font-semibold transition-all text-center ${
                             isSelected
-                              ? 'bg-slate-900 text-white border-slate-900'
-                              : 'bg-white border-slate-300 text-slate-800 hover:border-slate-500 hover:bg-slate-50'
+                              ? 'bg-[#E5988B] text-white border-[#E5988B] shadow-2xs'
+                              : 'bg-white border-[#F3E6E3] text-[#2D2928] hover:border-[#E5988B] hover:bg-[#FCECE8] hover:text-[#8C4A3E]'
                           }`}
                         >
                           {item.hora} hs
@@ -488,11 +490,11 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div className="mt-8 pt-5 border-t border-[#F3E6E3] flex items-center justify-between">
               <button
                 type="button"
                 onClick={handlePrevStep}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928] hover:bg-[#FCECE8] text-xs font-semibold transition-colors"
               >
                 <ChevronLeftIcon className="w-4 h-4" />
                 Anterior
@@ -501,9 +503,9 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
                 type="button"
                 disabled={!fecha || !hora}
                 onClick={handleNextStep}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E5988B] hover:bg-[#D68274] disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold shadow-2xs transition-colors"
               >
-                Siguiente: Datos del Cliente
+                Siguiente: Tus Datos
                 <ChevronRightIcon className="w-4 h-4" />
               </button>
             </div>
@@ -512,40 +514,40 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
 
         {/* PASO 4: FORMULARIO DE DATOS DEL CLIENTE */}
         {paso === 4 && (
-          <form onSubmit={handleSubmitReserva} className="p-5 sm:p-6">
-            <div className="mb-4">
-              <h3 className="text-sm font-bold text-slate-900">
-                Paso 4: Datos del Cliente
+          <form onSubmit={handleSubmitReserva} className="p-6 sm:p-8">
+            <div className="mb-5">
+              <h3 className="text-base font-serif font-bold text-[#2D2928]">
+                Paso 4: Completa tus datos personales
               </h3>
-              <p className="text-xs text-slate-500">
-                Ingresa los datos para identificar al cliente por DNI y registrar el turno.
+              <p className="text-xs text-[#6E6563] mt-0.5">
+                Con estos datos identificaremos tu reserva por DNI en el salón.
               </p>
             </div>
 
-            {/* Resumen compacto */}
-            <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 mb-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            {/* Resumen en durazno pastel #FCECE8 */}
+            <div className="p-4 rounded-2xl bg-[#FCECE8] border border-[#E5988B]/50 mb-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div>
-                <span className="text-slate-500 block">Servicio:</span>
-                <span className="font-bold text-slate-900">
+                <span className="text-[#8C4A3E]/80 font-medium block">Servicio:</span>
+                <span className="font-bold text-[#2D2928]">
                   {servicioActual?.nombre} ({formatCurrency(servicioActual?.precio)})
                 </span>
               </div>
               <div>
-                <span className="text-slate-500 block">Profesional:</span>
-                <span className="font-bold text-slate-900">
+                <span className="text-[#8C4A3E]/80 font-medium block">Profesional:</span>
+                <span className="font-bold text-[#2D2928]">
                   {profesionalActual?.nombre} {profesionalActual?.apellido}
                 </span>
               </div>
               <div>
-                <span className="text-slate-500 block">Fecha y Hora:</span>
-                <span className="font-bold text-slate-900">
+                <span className="text-[#8C4A3E]/80 font-medium block">Fecha y Hora:</span>
+                <span className="font-bold text-[#8C4A3E]">
                   {fecha} — {hora} hs
                 </span>
               </div>
             </div>
 
             {errorEnvio && (
-              <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg flex items-center gap-2">
+              <div className="mb-4 p-3.5 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl flex items-center gap-2">
                 <AlertCircleIcon className="w-4 h-4 shrink-0 text-red-600" />
                 <span>{errorEnvio}</span>
               </div>
@@ -553,35 +555,35 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[#2D2928] mb-1">
                   Nombre *
                 </label>
                 <input
                   type="text"
                   required
-                  placeholder="Nombre"
+                  placeholder="Tu nombre"
                   value={cliente.nombre}
                   onChange={(e) => setCliente({ ...cliente, nombre: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E5988B] text-sm text-[#2D2928]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[#2D2928] mb-1">
                   Apellido *
                 </label>
                 <input
                   type="text"
                   required
-                  placeholder="Apellido"
+                  placeholder="Tu apellido"
                   value={cliente.apellido}
                   onChange={(e) => setCliente({ ...cliente, apellido: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E5988B] text-sm text-[#2D2928]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[#2D2928] mb-1">
                   DNI (Sin puntos) *
                 </label>
                 <input
@@ -590,12 +592,12 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
                   placeholder="Ej. 38123456"
                   value={cliente.dni}
                   onChange={(e) => setCliente({ ...cliente, dni: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E5988B] text-sm text-[#2D2928]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[#2D2928] mb-1">
                   Teléfono / WhatsApp *
                 </label>
                 <input
@@ -604,12 +606,12 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
                   placeholder="Ej. 3875551234"
                   value={cliente.telefono}
                   onChange={(e) => setCliente({ ...cliente, telefono: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E5988B] text-sm text-[#2D2928]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[#2D2928] mb-1">
                   Correo Electrónico (Opcional)
                 </label>
                 <input
@@ -617,30 +619,30 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
                   placeholder="correo@ejemplo.com"
                   value={cliente.correo}
                   onChange={(e) => setCliente({ ...cliente, correo: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E5988B] text-sm text-[#2D2928]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[#2D2928] mb-1">
                   Observaciones (Opcional)
                 </label>
                 <input
                   type="text"
-                  placeholder="Notas adicionales"
+                  placeholder="Notas o preferencias"
                   value={notas}
                   onChange={(e) => setNotas(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E5988B] text-sm text-[#2D2928]"
                 />
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div className="mt-8 pt-5 border-t border-[#F3E6E3] flex items-center justify-between">
               <button
                 type="button"
                 onClick={handlePrevStep}
                 disabled={enviando}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928] hover:bg-[#FCECE8] text-xs font-semibold transition-colors"
               >
                 <ChevronLeftIcon className="w-4 h-4" />
                 Anterior
@@ -648,9 +650,9 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
               <button
                 type="submit"
                 disabled={enviando}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-[#E5988B] hover:bg-[#D68274] disabled:opacity-50 text-white text-xs sm:text-sm font-semibold shadow-2xs transition-colors"
               >
-                {enviando ? 'Registrando...' : 'Confirmar Solicitud de Turno'}
+                {enviando ? 'Registrando...' : 'Confirmar Reserva'}
                 <CheckIcon className="w-4 h-4" />
               </button>
             </div>
@@ -660,107 +662,107 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
         {/* PASO 5: PANTALLA DE CONFIRMACIÓN DE RESERVA */}
         {paso === 5 && turnoCreado && (
           <div className="p-6 sm:p-8 max-w-2xl mx-auto">
-            <div className="p-4 rounded-lg bg-amber-50 border border-amber-200 mb-6 flex items-start gap-3">
-              <ClockIcon className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <div className="p-4 rounded-2xl bg-[#FCECE8] border border-[#E5988B] mb-6 flex items-start gap-3">
+              <ClockIcon className="w-5 h-5 text-[#8C4A3E] shrink-0 mt-0.5" />
               <div className="text-xs">
-                <span className="font-bold text-amber-900 block text-sm">
-                  Turno #{turnoCreado.id} Registrado — Estado: Pendiente de Confirmación
+                <span className="font-serif font-bold text-[#2D2928] block text-sm">
+                  Turno #{turnoCreado.id} Registrado — Pendiente de Confirmación
                 </span>
-                <p className="text-amber-800 mt-1">
-                  El turno se encuentra reservado temporalmente. Para confirmarlo de manera definitiva, debes transferir la seña de{' '}
-                  <strong>{formatCurrency(STUDIO_CONFIG.payment.senaSugerida)}</strong> y enviar el comprobante por WhatsApp.
+                <p className="text-[#8C4A3E] mt-1 leading-relaxed">
+                  Tu solicitud fue agendada. Para confirmar el turno definitivamente, transfiere la seña de{' '}
+                  <strong>{formatCurrency(STUDIO_CONFIG.payment.senaSugerida)}</strong> y envíanos el comprobante por WhatsApp.
                 </p>
               </div>
             </div>
 
-            {/* Detalle del turno y datos bancarios en 2 columnas */}
+            {/* Detalle del turno y datos bancarios */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-xs">
-              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
-                <h4 className="font-bold text-slate-900 uppercase text-[11px] tracking-wider border-b border-slate-200 pb-1.5">
+              <div className="p-5 rounded-2xl bg-[#FDF9F8] border border-[#F3E6E3] space-y-2.5">
+                <h4 className="font-bold text-[#2D2928] uppercase text-[11px] tracking-wider border-b border-[#F3E6E3] pb-2">
                   Resumen del Turno
                 </h4>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Servicio:</span>
-                  <span className="font-semibold text-slate-900">{servicioActual?.nombre}</span>
+                  <span className="text-[#6E6563]">Servicio:</span>
+                  <span className="font-semibold text-[#2D2928]">{servicioActual?.nombre}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Profesional:</span>
-                  <span className="font-semibold text-slate-900">
+                  <span className="text-[#6E6563]">Profesional:</span>
+                  <span className="font-semibold text-[#2D2928]">
                     {profesionalActual?.nombre} {profesionalActual?.apellido}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Fecha y Hora:</span>
-                  <span className="font-semibold text-slate-900">{fecha} - {hora} hs</span>
+                  <span className="text-[#6E6563]">Fecha y Hora:</span>
+                  <span className="font-semibold text-[#2D2928]">{fecha} - {hora} hs</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Cliente:</span>
-                  <span className="font-semibold text-slate-900">
+                  <span className="text-[#6E6563]">Clienta:</span>
+                  <span className="font-semibold text-[#2D2928]">
                     {cliente.nombre} {cliente.apellido} ({cliente.dni})
                   </span>
                 </div>
-                <div className="flex justify-between pt-1 border-t border-slate-200">
-                  <span className="text-slate-500">Valor del Servicio:</span>
-                  <span className="font-bold text-slate-900">{formatCurrency(servicioActual?.precio)}</span>
+                <div className="flex justify-between pt-1.5 border-t border-[#F3E6E3]">
+                  <span className="text-[#6E6563]">Valor del Servicio:</span>
+                  <span className="font-bold text-[#8C4A3E]">{formatCurrency(servicioActual?.precio)}</span>
                 </div>
               </div>
 
-              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2.5">
-                <h4 className="font-bold text-slate-900 uppercase text-[11px] tracking-wider border-b border-slate-200 pb-1.5">
-                  Datos Bancarios para Seña
+              <div className="p-5 rounded-2xl bg-[#FDF9F8] border border-[#F3E6E3] space-y-2.5">
+                <h4 className="font-bold text-[#2D2928] uppercase text-[11px] tracking-wider border-b border-[#F3E6E3] pb-2">
+                  Datos para Transferir la Seña
                 </h4>
 
-                <div className="flex items-center justify-between bg-white px-3 py-2 rounded border border-slate-200">
+                <div className="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-[#F3E6E3]">
                   <div>
-                    <span className="text-[10px] text-slate-400 block uppercase font-semibold">Alias</span>
-                    <span className="font-mono font-bold text-slate-900">{STUDIO_CONFIG.payment.alias}</span>
+                    <span className="text-[10px] text-[#6E6563] block uppercase font-semibold">Alias</span>
+                    <span className="font-mono font-bold text-[#2D2928]">{STUDIO_CONFIG.payment.alias}</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(STUDIO_CONFIG.payment.alias, 'alias')}
-                    className="px-2 py-1 text-[11px] font-semibold rounded bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center gap-1"
+                    className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-[#FCECE8] hover:bg-[#E5988B] text-[#8C4A3E] hover:text-white transition-colors flex items-center gap-1"
                   >
-                    {copiadoAlias ? <CheckIcon className="w-3 h-3 text-emerald-600" /> : <CopyIcon className="w-3 h-3" />}
+                    {copiadoAlias ? <CheckIcon className="w-3 h-3" /> : <CopyIcon className="w-3 h-3" />}
                     {copiadoAlias ? 'Copiado' : 'Copiar'}
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between bg-white px-3 py-2 rounded border border-slate-200">
+                <div className="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-[#F3E6E3]">
                   <div className="overflow-hidden">
-                    <span className="text-[10px] text-slate-400 block uppercase font-semibold">CBU / CVU</span>
-                    <span className="font-mono text-[11px] text-slate-800 truncate block">{STUDIO_CONFIG.payment.cbu}</span>
+                    <span className="text-[10px] text-[#6E6563] block uppercase font-semibold">CBU / CVU</span>
+                    <span className="font-mono text-[11px] text-[#2D2928] truncate block">{STUDIO_CONFIG.payment.cbu}</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(STUDIO_CONFIG.payment.cbu, 'cbu')}
-                    className="px-2 py-1 text-[11px] font-semibold rounded bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center gap-1 shrink-0 ml-2"
+                    className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-[#FCECE8] hover:bg-[#E5988B] text-[#8C4A3E] hover:text-white transition-colors flex items-center gap-1 shrink-0 ml-2"
                   >
-                    {copiadoCbu ? <CheckIcon className="w-3 h-3 text-emerald-600" /> : <CopyIcon className="w-3 h-3" />}
+                    {copiadoCbu ? <CheckIcon className="w-3 h-3" /> : <CopyIcon className="w-3 h-3" />}
                     {copiadoCbu ? 'Copiado' : 'Copiar'}
                   </button>
                 </div>
 
-                <div className="text-[11px] text-slate-500 flex justify-between pt-0.5">
+                <div className="text-[11px] text-[#6E6563] flex justify-between pt-0.5">
                   <span>{STUDIO_CONFIG.payment.bank}</span>
                   <span>Titular: {STUDIO_CONFIG.payment.holder}</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-200">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-[#F3E6E3]">
               <button
                 type="button"
                 onClick={handleReiniciar}
-                className="w-full sm:w-auto px-4 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#2D2928] hover:bg-[#FCECE8] text-xs font-semibold transition-colors"
               >
-                Registrar Otro Turno
+                Reservar Otro Turno
               </button>
 
               <a
                 href={getWhatsAppComprobanteUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#E5988B] hover:bg-[#D68274] text-white font-semibold text-xs sm:text-sm shadow-2xs transition-colors"
               >
                 <WhatsAppIcon className="w-4 h-4 text-white" />
                 Enviar Comprobante por WhatsApp
