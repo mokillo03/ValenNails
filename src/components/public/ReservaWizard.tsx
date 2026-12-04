@@ -9,7 +9,6 @@ import {
   formatLongDate,
 } from '@/lib/date-utils';
 import {
-  CalendarIcon,
   ClockIcon,
   AlertCircleIcon,
   WhatsAppIcon,

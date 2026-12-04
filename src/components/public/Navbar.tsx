@@ -30,16 +30,16 @@ export default function Navbar() {
           {/* Navegación */}
           <nav className="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium">
             <a
-              href="#reservar"
-              className="hidden md:inline-flex items-center gap-1.5 text-[#6E6563] hover:text-[#2D2928] transition-colors"
-            >
-              Reservar Turno
-            </a>
-            <a
               href="#servicios"
               className="hidden md:inline-block text-[#6E6563] hover:text-[#2D2928] transition-colors"
             >
               Catálogo de Servicios
+            </a>
+            <a
+              href="#reservar"
+              className="hidden md:inline-flex items-center gap-1.5 text-[#6E6563] hover:text-[#2D2928] transition-colors"
+            >
+              Reservar Turno
             </a>
             <a
               href="#reservar"
