@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
-import { buildArgentinaISO } from '@/lib/date-utils';
+import { buildArgentinaISO, isSlotInPast } from '@/lib/date-utils';
 
 export async function POST(request: NextRequest) {
   try {
@@ -49,7 +49,14 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 2. Construir timestamp ISO de Argentina (-03:00)
+    // 2. Construir timestamp ISO de Argentina (-03:00) y validar que no haya pasado
+    if (isSlotInPast(fecha, hora)) {
+      return NextResponse.json(
+        { error: 'No se puede reservar un turno en una fecha u horario que ya pasó.' },
+        { status: 400 }
+      );
+    }
+
     const fechaHoraISO = buildArgentinaISO(fecha, hora);
 
     // 3. Verificar si el horario ya está ocupado para ese profesional (evitar duplicados)

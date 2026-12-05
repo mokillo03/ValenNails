@@ -1,18 +1,19 @@
 export const STUDIO_CONFIG = {
-  name: "Vaalen Nails",
-  tagline: "Salón de Uñas & Manicuría Profesional",
+  name: "Vaale Nails",
+  tagline: "Salón de Uñas",
   description: "Cuidado profesional, diseño exclusivo y atención personalizada para tus manos.",
-  phone: "+54 9 387 555-1234",
-  whatsappNumber: "5493875551234", // Sin '+' ni espacios para wa.me
-  instagram: "@vaalennails",
-  address: "Av. San Martín 450, Salta, Argentina",
+  phone: "+54 9 387 520-3053",
+  whatsappNumber: "5493875203053", // Sin '+' ni espacios para wa.me
+  instagram: "@vaalenailsart",
+  address: "Av A. Pereyra 1745, Salta, Argentina",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Av+A.+Pereyra+1745,+Salta,+Argentina",
   payment: {
-    alias: "vaalennails.mp",
-    cbu: "0000003100045612398711",
+    alias: "valen.nails.turnos",
+    cbu: "0000003100068833204185",
     bank: "Mercado Pago",
-    holder: "Vaalen Nails Studio",
-    cuit: "27-40123456-4",
-    senaSugerida: 3000, // En pesos argentinos
+    holder: "Jimena Fernanda Guerras",
+    cuit: "27-42606263-7",
+    senaSugerida: 10000, // En pesos argentinos
   },
   timeZone: "America/Argentina/Salta",
 };

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Vaalen Nails — Salón de Uñas | Reserva de Turnos",
-  description: "Sistema de reserva de turnos online y catálogo de servicios de manicuría en Vaalen Nails.",
+  title: "Vaalen Nails",
+  description: "Reserva de turnos online y catálogo de servicios de manicuría en Vaalen Nails.",
 };
 
 export default function RootLayout({

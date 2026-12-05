@@ -11,7 +11,7 @@ const DEFAULT_SERVICIOS: Servicio[] = [
     precio: 12000,
     duracion: 60,
     categoria: 'Semipermanente',
-    foto_url: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80',
+    foto_url: '',
     activo: true,
   },
   {
@@ -21,7 +21,7 @@ const DEFAULT_SERVICIOS: Servicio[] = [
     precio: 15500,
     duracion: 75,
     categoria: 'Kapping',
-    foto_url: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80',
+    foto_url: '',
     activo: true,
   },
   {
@@ -31,7 +31,7 @@ const DEFAULT_SERVICIOS: Servicio[] = [
     precio: 22000,
     duracion: 120,
     categoria: 'Esculpidas',
-    foto_url: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=800&q=80',
+    foto_url: '',
     activo: true,
   },
   {
@@ -41,7 +41,7 @@ const DEFAULT_SERVICIOS: Servicio[] = [
     precio: 6000,
     duracion: 30,
     categoria: 'Nail Art',
-    foto_url: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80',
+    foto_url: '',
     activo: true,
   },
   {
@@ -51,7 +51,7 @@ const DEFAULT_SERVICIOS: Servicio[] = [
     precio: 8500,
     duracion: 45,
     categoria: 'Spa & Cuidado',
-    foto_url: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80',
+    foto_url: '',
     activo: true,
   },
 ];

@@ -7,6 +7,7 @@ import {
   getTodayDateString,
   formatCurrency,
   formatLongDate,
+  isSlotInPast,
 } from '@/lib/date-utils';
 import {
   ClockIcon,
@@ -28,6 +29,8 @@ interface HorarioItem {
   id: number;
   hora: string;
   disponible: boolean;
+  pasado?: boolean;
+  ocupado?: boolean;
 }
 
 export default function ReservaWizard({
@@ -41,6 +44,7 @@ export default function ReservaWizard({
     servicioSeleccionadoInicial ? servicioSeleccionadoInicial.id : null
   );
   const [profesionalId, setProfesionalId] = useState<number | null>(null);
+  const [hoy, setHoy] = useState<string>('');
   const [fecha, setFecha] = useState<string>('');
   const [hora, setHora] = useState<string>('');
 
@@ -65,7 +69,9 @@ export default function ReservaWizard({
   const [copiadoCbu, setCopiadoCbu] = useState(false);
 
   useEffect(() => {
-    setFecha(getTodayDateString());
+    const today = getTodayDateString();
+    setHoy(today);
+    setFecha(today);
   }, []);
 
   useEffect(() => {
@@ -421,7 +427,7 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
                 </label>
                 <input
                   type="date"
-                  min={fecha}
+                  min={hoy}
                   value={fecha}
                   onChange={(e) => setFecha(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-[#F3E6E3] focus:outline-none focus:ring-2 focus:ring-[#E5988B] text-sm text-[#2D2928] bg-[#FDF9F8]"
@@ -453,37 +459,50 @@ Adjunto el comprobante de transferencia de la seña por ${formatCurrency(STUDIO_
                     </p>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5">
-                    {horariosDisponibles.map((item) => {
-                      const isSelected = hora === item.hora;
-                      if (!item.disponible) {
-                        return (
-                          <div
-                            key={item.id}
-                            className="p-2.5 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#6E6563]/40 text-center text-xs font-medium cursor-not-allowed"
-                            title="Horario ocupado"
-                          >
-                            <span className="line-through block">{item.hora} hs</span>
-                            <span className="text-[10px] uppercase block">Ocupado</span>
-                          </div>
-                        );
-                      }
+                  <div className="space-y-3">
+                    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5">
+                      {horariosDisponibles.map((item) => {
+                        const isSelected = hora === item.hora;
+                        const esPasado = Boolean(item.pasado) || isSlotInPast(fecha, item.hora);
+                        const noDisponible = !item.disponible || esPasado;
 
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => setHora(item.hora)}
-                          className={`p-2.5 rounded-xl border text-xs font-semibold transition-all text-center ${
-                            isSelected
-                              ? 'bg-[#E5988B] text-white border-[#E5988B] shadow-2xs'
-                              : 'bg-white border-[#F3E6E3] text-[#2D2928] hover:border-[#E5988B] hover:bg-[#FCECE8] hover:text-[#8C4A3E]'
-                          }`}
-                        >
-                          {item.hora} hs
-                        </button>
-                      );
-                    })}
+                        if (noDisponible) {
+                          return (
+                            <div
+                              key={item.id}
+                              className="p-2.5 rounded-xl border border-[#F3E6E3] bg-[#FDF9F8] text-[#6E6563]/40 text-center text-xs font-medium cursor-not-allowed"
+                              title={esPasado ? 'Este horario ya pasó' : 'Horario ocupado'}
+                            >
+                              <span className="line-through block">{item.hora} hs</span>
+                              <span className="text-[10px] uppercase block">
+                                {esPasado ? 'Pasado' : 'Ocupado'}
+                              </span>
+                            </div>
+                          );
+                        }
+
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => setHora(item.hora)}
+                            className={`p-2.5 rounded-xl border text-xs font-semibold transition-all text-center ${
+                              isSelected
+                                ? 'bg-[#E5988B] text-white border-[#E5988B] shadow-2xs'
+                                : 'bg-white border-[#F3E6E3] text-[#2D2928] hover:border-[#E5988B] hover:bg-[#FCECE8] hover:text-[#8C4A3E]'
+                            }`}
+                          >
+                            {item.hora} hs
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {horariosDisponibles.every((item) => !item.disponible || Boolean(item.pasado) || isSlotInPast(fecha, item.hora)) && (
+                      <p className="text-xs text-[#8C4A3E] bg-[#FCECE8] border border-[#E5988B]/40 rounded-xl px-3.5 py-2.5">
+                        No quedan horarios disponibles para esta fecha. Prueba seleccionando otro día.
+                      </p>
+                    )}
                   </div>
                 )}
               </div>

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
-import { normalizeTime } from '@/lib/date-utils';
+import { isSlotInPast, normalizeTime } from '@/lib/date-utils';
 
 export async function GET(request: NextRequest) {
   try {
@@ -64,11 +64,15 @@ export async function GET(request: NextRequest) {
     // Armar resultado con disponibilidad de cada horario fijo
     const horarios = (horariosFijos || []).map((h) => {
       const horaFormateada = normalizeTime(h.hora);
-      const disponible = !horasOcupadasSet.has(horaFormateada);
+      const ocupado = horasOcupadasSet.has(horaFormateada);
+      const pasado = isSlotInPast(fecha, horaFormateada);
+      const disponible = !ocupado && !pasado;
       return {
         id: h.id,
         hora: horaFormateada,
         disponible,
+        pasado,
+        ocupado,
       };
     });
 

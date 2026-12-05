@@ -25,6 +25,17 @@ export function buildArgentinaISO(dateStr: string, timeStr: string): string {
 }
 
 /**
+ * Verifica si una combinación de fecha ('YYYY-MM-DD') y hora ('HH:mm')
+ * en zona horaria de Salta / Argentina (UTC-3) ya pasó respecto al momento actual.
+ */
+export function isSlotInPast(dateStr: string, timeStr: string): boolean {
+  if (!dateStr || !timeStr) return true;
+  const slotDate = new Date(buildArgentinaISO(dateStr, timeStr));
+  if (Number.isNaN(slotDate.getTime())) return true;
+  return slotDate.getTime() <= Date.now();
+}
+
+/**
  * Formatea una fecha ISO a formato legible en Argentina (ej. "Sábado 28 de Noviembre de 2026")
  */
 export function formatLongDate(isoString: string): string {

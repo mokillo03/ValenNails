@@ -1,5 +1,5 @@
 import React from 'react';
-import { ClockIcon, PhoneIcon, SparklesIcon, CalendarIcon } from '@/components/icons';
+import { ClockIcon, PhoneIcon, SparklesIcon, MapPinIcon } from '@/components/icons';
 import { STUDIO_CONFIG } from '@/lib/constants';
 
 export default function Hero() {
@@ -44,15 +44,25 @@ export default function Hero() {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-[#FDF9F8] border border-[#F3E6E3]">
-              <div className="w-9 h-9 rounded-xl bg-[#FCECE8] text-[#8C4A3E] flex items-center justify-center shrink-0">
-                <CalendarIcon className="w-4 h-4" />
+            <a
+              href={STUDIO_CONFIG.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Abrir ubicación en Google Maps"
+              className="group flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-[#FDF9F8] border border-[#F3E6E3] hover:border-[#E5988B] hover:bg-[#FCECE8]/60 transition-colors cursor-pointer"
+            >
+              <div className="w-9 h-9 rounded-xl bg-[#FCECE8] group-hover:bg-[#E5988B] text-[#8C4A3E] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                <MapPinIcon className="w-4 h-4" />
               </div>
               <div>
-                <span className="font-bold block text-[#2D2928]">Ubicación</span>
-                <span className="text-[#6E6563]">{STUDIO_CONFIG.address}</span>
+                <span className="font-bold block text-[#2D2928] group-hover:text-[#8C4A3E] transition-colors">
+                  Ubicación ↗
+                </span>
+                <span className="text-[#6E6563] group-hover:underline">
+                  {STUDIO_CONFIG.address}
+                </span>
               </div>
-            </div>
+            </a>
           </div>
 
         </div>

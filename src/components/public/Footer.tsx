@@ -19,7 +19,15 @@ export default function Footer() {
                 {STUDIO_CONFIG.name} — Salón de Uñas
               </span>
               <span className="text-[#6E6563] mt-0.5 block">
-                {STUDIO_CONFIG.address} | Lun a Sáb de 09:00 a 20:00 hs
+                <a
+                  href={STUDIO_CONFIG.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#8C4A3E] hover:underline transition-colors"
+                >
+                  {STUDIO_CONFIG.address}
+                </a>{' '}
+                | Lun a Sáb de 09:00 a 20:00 hs
               </span>
             </div>
           </div>
