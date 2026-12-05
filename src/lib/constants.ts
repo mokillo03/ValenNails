@@ -6,7 +6,7 @@ export const STUDIO_CONFIG = {
   whatsappNumber: "5493875203053", // Sin '+' ni espacios para wa.me
   instagram: "@vaalenailsart",
   address: "Av A. Pereyra 1745, Salta, Argentina",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Av+A.+Pereyra+1745,+Salta,+Argentina",
+  mapsUrl: "https://maps.app.goo.gl/rjtrBrtFkpuB8uxH8",
   payment: {
     alias: "valen.nails.turnos",
     cbu: "0000003100068833204185",
