@@ -7,6 +7,7 @@ import TabHistorial from '@/components/admin/TabHistorial';
 import TabServicios from '@/components/admin/TabServicios';
 import TabProfesionales from '@/components/admin/TabProfesionales';
 import TabClientes from '@/components/admin/TabClientes';
+import TabEstilo from '@/components/admin/TabEstilo';
 import { Servicio, Profesional } from '@/types/database';
 import { supabase } from '@/lib/supabase';
 import {
@@ -15,6 +16,7 @@ import {
   ClockIcon,
   SparklesIcon,
   UserIcon,
+  PaletteIcon,
 } from '@/components/icons';
 
 const TABS = [
@@ -24,6 +26,7 @@ const TABS = [
   { id: 'servicios', label: 'Servicios', icon: SparklesIcon },
   { id: 'profesionales', label: 'Profesionales y Horarios', icon: UserIcon },
   { id: 'clientes', label: 'Base de Clientes', icon: UserIcon },
+  { id: 'estilo', label: 'Estilo', icon: PaletteIcon },
 ];
 
 export default function AdminDashboardPage() {
@@ -116,6 +119,8 @@ export default function AdminDashboardPage() {
           )}
 
           {tabActiva === 'clientes' && <TabClientes />}
+
+          {tabActiva === 'estilo' && <TabEstilo />}
         </div>
       )}
 
